@@ -1456,6 +1456,187 @@
       cursor: pointer;
     }
 
+    /* =====================================================================
+       ARQUEO DE CAJA (EFECTIVO + CIERRES DIGITALES + TICKET TÉRMICO)
+       ===================================================================== */
+    .arqueo-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 980px) {
+      .arqueo-grid { grid-template-columns: 1fr; }
+    }
+    .arqueo-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+    }
+    .arqueo-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+    .arqueo-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .arqueo-meta-grid { grid-template-columns: 1fr; }
+    }
+    .arqueo-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .arqueo-field label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .arqueo-input {
+      background: #0b1120;
+      border: 1px solid var(--border-color);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      width: 100%;
+    }
+    .arqueo-input:focus {
+      outline: none;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+    .arqueo-bills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .arqueo-bill-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 125px;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+    .arqueo-bill-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 14px;
+      color: #4ade80;
+    }
+    .arqueo-qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-bill-step {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .btn-bill-step:hover { background: #334155; }
+    .arqueo-qty-input {
+      width: 74px;
+      text-align: center;
+      background: #020617;
+      border: 1px solid #334155;
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .arqueo-bill-sub {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+    .arqueo-summary-box {
+      background: #0b1120;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-top: 14px;
+    }
+    .arqueo-sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    .arqueo-sum-row.total-big {
+      border-top: 1px dashed #334155;
+      padding-top: 10px;
+      margin-top: 4px;
+      font-size: 17px;
+      font-weight: 900;
+      color: #4ade80;
+    }
+    .arqueo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn-arqueo-print {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, #0047bb 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 1px solid #38bdf8;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-arqueo-print:hover { filter: brightness(1.08); }
+    .btn-arqueo-sec {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .btn-arqueo-sec:hover { background: #334155; }
+
     @media print {
       body * {
         visibility: hidden !important;
@@ -1583,6 +1764,9 @@
       <button id="tabBtnPayments" type="button" class="tab-btn">
         <span>💳 Cobros Mercado Pago</span>
         <span id="badgePaymentsCount" class="tab-badge">0</span>
+      </button>
+      <button id="tabBtnArqueo" type="button" class="tab-btn">
+        <span>💵 Arqueo de Caja</span>
       </button>
       <button id="btnRefreshAll" type="button" class="btn-refresh" title="Actualizar datos ahora">
         <span>↻ Actualizar</span>
@@ -1733,6 +1917,135 @@
       </div>
     </section>
 
+    <!-- SECCIÓN 3: ARQUEO Y CIERRE DE CAJA -->
+    <section id="arqueoViewSection" style="display:none;">
+      <div class="arqueo-card" style="margin-bottom:16px;">
+        <div class="arqueo-card-title">
+          <span>📋 Datos del Cierre de Turno</span>
+          <span style="font-size:12px; color:var(--text-muted); font-weight:600;">Guardado automático en esta terminal</span>
+        </div>
+        <div class="arqueo-meta-grid">
+          <div class="arqueo-field">
+            <label for="arqueoFecha">📅 Fecha</label>
+            <input id="arqueoFecha" type="date" class="arqueo-input" />
+          </div>
+          <div class="arqueo-field">
+            <label for="arqueoTurno">🕒 Turno que cierra</label>
+            <input id="arqueoTurno" type="text" list="arqueoTurnoList" class="arqueo-input" placeholder="Ej: Mañana / Tarde / Noche" />
+            <datalist id="arqueoTurnoList">
+              <option value="Mañana">
+              <option value="Tarde">
+              <option value="Noche">
+              <option value="Día Completo">
+            </datalist>
+          </div>
+          <div class="arqueo-field">
+            <label for="arqueoCajero">👤 Nombre del Cajero</label>
+            <input id="arqueoCajero" type="text" class="arqueo-input" placeholder="Ej: Martín" />
+          </div>
+        </div>
+      </div>
+
+      <div class="arqueo-grid">
+        <!-- COLUMNA IZQUIERDA: CONTEO DE BILLETES EN PESOS -->
+        <div class="arqueo-card">
+          <div class="arqueo-card-title">
+            <span>💵 Conteo de Efectivo (Pesos ARS)</span>
+            <span id="arqueoBillsTotalBadge" style="color:#4ade80; font-family:'JetBrains Mono',monospace;">$0</span>
+          </div>
+          <div id="arqueoBillsList" class="arqueo-bills-list"></div>
+          <div class="arqueo-bill-row" style="margin-top:8px;">
+            <span class="arqueo-bill-label" style="color:#fbbf24;">Monedas ($)</span>
+            <div class="arqueo-qty-controls">
+              <input id="arqueoCoinsInput" type="number" min="0" step="10" class="arqueo-input" style="max-width:140px; padding:6px 10px;" placeholder="0" />
+            </div>
+            <span id="arqueoCoinsSub" class="arqueo-bill-sub">$0</span>
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA: CIERRES DIGITALES, RESUMEN Y TICKET -->
+        <div class="arqueo-card">
+          <div class="arqueo-card-title">
+            <span>💳 Cierres Digitales y Resumen</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div class="arqueo-field">
+              <label for="arqueoCloseMp">⚡ Cierre Mercado Pago ($)</label>
+              <input id="arqueoCloseMp" type="number" min="0" step="1" class="arqueo-input" placeholder="0" />
+            </div>
+            <div class="arqueo-field">
+              <label for="arqueoCloseBbva">🏦 Cierre BBVA ($)</label>
+              <input id="arqueoCloseBbva" type="number" min="0" step="1" class="arqueo-input" placeholder="0" />
+            </div>
+            <div class="arqueo-field">
+              <label for="arqueoClosePeya">🛵 Cierre PedidosYa ($)</label>
+              <input id="arqueoClosePeya" type="number" min="0" step="1" class="arqueo-input" placeholder="0" />
+            </div>
+            <div class="arqueo-field">
+              <label for="arqueoCloseOtros">🧾 Otros ($)</label>
+              <input id="arqueoCloseOtros" type="number" min="0" step="1" class="arqueo-input" placeholder="0" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
+            <div class="arqueo-field">
+              <label for="arqueoCajaInicial">🏦 Caja Inicial / Cambio ($)</label>
+              <input id="arqueoCajaInicial" type="number" min="0" step="1" class="arqueo-input" placeholder="0" />
+            </div>
+            <div class="arqueo-field">
+              <label for="arqueoEsperado">🖥️ Efectivo Esperado Fudo ($)</label>
+              <input id="arqueoEsperado" type="number" min="0" step="1" class="arqueo-input" placeholder="Opcional" />
+            </div>
+          </div>
+
+          <div class="arqueo-field" style="margin-bottom:10px;">
+            <label for="arqueoNotas">📝 Observaciones / Detalle Otros</label>
+            <textarea id="arqueoNotas" rows="2" class="arqueo-input" placeholder="Ej: Retiro de caja, vuelto, detalle de otros..."></textarea>
+          </div>
+
+          <div class="arqueo-summary-box">
+            <div class="arqueo-sum-row">
+              <span>💵 Total Efectivo Contado:</span>
+              <span id="arqueoSumCash" class="tabular" style="font-weight:800; color:#ffffff;">$0</span>
+            </div>
+            <div class="arqueo-sum-row">
+              <span>➖ Caja Inicial / Cambio:</span>
+              <span id="arqueoSumInitial" class="tabular">$0</span>
+            </div>
+            <div class="arqueo-sum-row">
+              <span>💰 Efectivo Neto del Turno:</span>
+              <span id="arqueoSumNetCash" class="tabular" style="font-weight:800; color:#38bdf8;">$0</span>
+            </div>
+            <div id="arqueoDiffRow" class="arqueo-sum-row" style="display:none;">
+              <span>⚖️ Diferencia vs Esperado:</span>
+              <span id="arqueoSumDiff" class="tabular" style="font-weight:900;">$0</span>
+            </div>
+            <div class="arqueo-sum-row">
+              <span>💳 Digitales (MP + BBVA + PeYa + Otros):</span>
+              <span id="arqueoSumDigital" class="tabular" style="font-weight:800; color:#ffffff;">$0</span>
+            </div>
+            <div class="arqueo-sum-row total-big">
+              <span>TOTAL GENERAL CAJA:</span>
+              <span id="arqueoSumGrandTotal" class="tabular">$0</span>
+            </div>
+          </div>
+
+          <div class="arqueo-actions">
+            <button type="button" onclick="window.copePrintArqueo()" class="btn-arqueo-print">
+              🖨️ Imprimir Ticket de Arqueo (Impresora Local)
+            </button>
+            <button type="button" onclick="window.copeCopyArqueo()" class="btn-arqueo-sec">
+              📋 Copiar Resumen
+            </button>
+            <button type="button" onclick="window.copeResetArqueo()" class="btn-arqueo-sec" style="color:#fca5a5;">
+              🗑️ Limpiar / Nuevo
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ÁREA DE IMPRESIÓN DE COMANDAS TÉRMICAS 80MM (OCULTO EN PANTALLA, ACTIVO EN PRINT) -->
@@ -1795,11 +2108,13 @@
         // Tabs y Vistas
         tabBtnKds: document.getElementById('tabBtnKds'),
         tabBtnPayments: document.getElementById('tabBtnPayments'),
+        tabBtnArqueo: document.getElementById('tabBtnArqueo'),
         badgeKdsCount: document.getElementById('badgeKdsCount'),
         badgePaymentsCount: document.getElementById('badgePaymentsCount'),
         btnRefreshAll: document.getElementById('btnRefreshAll'),
         kdsViewSection: document.getElementById('kdsViewSection'),
         paymentsViewSection: document.getElementById('paymentsViewSection'),
+        arqueoViewSection: document.getElementById('arqueoViewSection'),
         kdsFilterChips: document.getElementById('kdsFilterChips'),
         kdsTicketsGrid: document.getElementById('kdsTicketsGrid'),
         ticketPrintArea: document.getElementById('ticketPrintArea'),
@@ -3023,27 +3338,354 @@
       // EVENT LISTENERS
       // =========================================================================
       // Tabs principales
+      function setMainTab(tabName) {
+        activeMainTab = tabName;
+        if (els.tabBtnKds) els.tabBtnKds.classList.toggle('active', tabName === 'kds');
+        if (els.tabBtnPayments) els.tabBtnPayments.classList.toggle('active', tabName === 'payments');
+        if (els.tabBtnArqueo) els.tabBtnArqueo.classList.toggle('active', tabName === 'arqueo');
+        if (els.kdsViewSection) els.kdsViewSection.style.display = tabName === 'kds' ? 'block' : 'none';
+        if (els.paymentsViewSection) els.paymentsViewSection.style.display = tabName === 'payments' ? 'block' : 'none';
+        if (els.arqueoViewSection) els.arqueoViewSection.style.display = tabName === 'arqueo' ? 'block' : 'none';
+      }
+
       if (els.tabBtnKds) {
         els.tabBtnKds.addEventListener('click', () => {
-          activeMainTab = 'kds';
-          els.tabBtnKds.classList.add('active');
-          els.tabBtnPayments.classList.remove('active');
-          els.kdsViewSection.style.display = 'block';
-          els.paymentsViewSection.style.display = 'none';
+          setMainTab('kds');
           renderKds();
         });
       }
 
       if (els.tabBtnPayments) {
         els.tabBtnPayments.addEventListener('click', () => {
-          activeMainTab = 'payments';
-          els.tabBtnPayments.classList.add('active');
-          els.tabBtnKds.classList.remove('active');
-          els.paymentsViewSection.style.display = 'block';
-          els.kdsViewSection.style.display = 'none';
+          setMainTab('payments');
           applyFiltersAndRender(true);
         });
       }
+
+      if (els.tabBtnArqueo) {
+        els.tabBtnArqueo.addEventListener('click', () => {
+          setMainTab('arqueo');
+        });
+      }
+
+      // =========================================================================
+      // LÓGICA DE ARQUEO Y CIERRE DE CAJA + TICKET TÉRMICO
+      // =========================================================================
+      const ARQUEO_DENOMS = [20000, 10000, 2000, 1000, 500, 200, 100, 50, 20, 10];
+      const ARQUEO_STORAGE_KEY = 'cope_arqueo_caja_v1';
+      let arqueoState = loadArqueoState();
+
+      function getTodayIsoDate() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function loadArqueoState() {
+        const defaults = {
+          fecha: getTodayIsoDate(),
+          turno: '',
+          cajero: '',
+          bills: {},
+          coins: 0,
+          mp: 0,
+          bbva: 0,
+          peya: 0,
+          otros: 0,
+          cajaInicial: 0,
+          esperado: '',
+          notas: ''
+        };
+        try {
+          const raw = localStorage.getItem(ARQUEO_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return { ...defaults, ...parsed, bills: { ...(parsed.bills || {}) } };
+          }
+        } catch (e) {}
+        return defaults;
+      }
+
+      function saveArqueoState() {
+        try {
+          localStorage.setItem(ARQUEO_STORAGE_KEY, JSON.stringify(arqueoState));
+        } catch (e) {}
+      }
+
+      function computeArqueoTotals() {
+        let billsTotal = 0;
+        ARQUEO_DENOMS.forEach(d => {
+          const qty = Math.max(0, Number(arqueoState.bills[d] || 0));
+          billsTotal += qty * d;
+        });
+        const coins = Math.max(0, Number(arqueoState.coins || 0));
+        const cashTotal = billsTotal + coins;
+        const cajaInicial = Math.max(0, Number(arqueoState.cajaInicial || 0));
+        const netCash = cashTotal - cajaInicial;
+
+        const mp = Math.max(0, Number(arqueoState.mp || 0));
+        const bbva = Math.max(0, Number(arqueoState.bbva || 0));
+        const peya = Math.max(0, Number(arqueoState.peya || 0));
+        const otros = Math.max(0, Number(arqueoState.otros || 0));
+        const digitalTotal = mp + bbva + peya + otros;
+        const grandTotal = cashTotal + digitalTotal;
+
+        const hasExpected = arqueoState.esperado !== '' && arqueoState.esperado !== null && !isNaN(Number(arqueoState.esperado)) && Number(arqueoState.esperado) > 0;
+        const expectedVal = hasExpected ? Number(arqueoState.esperado) : 0;
+        const diff = hasExpected ? (netCash - expectedVal) : 0;
+
+        return { billsTotal, coins, cashTotal, cajaInicial, netCash, mp, bbva, peya, otros, digitalTotal, grandTotal, hasExpected, expectedVal, diff };
+      }
+
+      function renderArqueoSummary() {
+        const t = computeArqueoTotals();
+        const badge = document.getElementById('arqueoBillsTotalBadge');
+        const coinsSub = document.getElementById('arqueoCoinsSub');
+        const sumCash = document.getElementById('arqueoSumCash');
+        const sumInit = document.getElementById('arqueoSumInitial');
+        const sumNet = document.getElementById('arqueoSumNetCash');
+        const diffRow = document.getElementById('arqueoDiffRow');
+        const sumDiff = document.getElementById('arqueoSumDiff');
+        const sumDig = document.getElementById('arqueoSumDigital');
+        const sumGrand = document.getElementById('arqueoSumGrandTotal');
+
+        if (badge) badge.textContent = formatMoney(t.cashTotal);
+        if (coinsSub) coinsSub.textContent = formatMoney(t.coins);
+        if (sumCash) sumCash.textContent = formatMoney(t.cashTotal);
+        if (sumInit) sumInit.textContent = formatMoney(t.cajaInicial);
+        if (sumNet) sumNet.textContent = formatMoney(t.netCash);
+        if (sumDig) sumDig.textContent = formatMoney(t.digitalTotal);
+        if (sumGrand) sumGrand.textContent = formatMoney(t.grandTotal);
+
+        if (diffRow && sumDiff) {
+          if (t.hasExpected) {
+            diffRow.style.display = 'flex';
+            if (t.diff === 0) {
+              sumDiff.textContent = '✓ Cuadra ($0)';
+              sumDiff.style.color = '#4ade80';
+            } else if (t.diff > 0) {
+              sumDiff.textContent = `+${formatMoney(t.diff)} (Sobrante)`;
+              sumDiff.style.color = '#38bdf8';
+            } else {
+              sumDiff.textContent = `-${formatMoney(Math.abs(t.diff))} (Faltante)`;
+              sumDiff.style.color = '#f87171';
+            }
+          } else {
+            diffRow.style.display = 'none';
+          }
+        }
+      }
+
+      function initArqueoUi() {
+        const billsList = document.getElementById('arqueoBillsList');
+        if (!billsList) return;
+
+        billsList.innerHTML = ARQUEO_DENOMS.map(d => {
+          const qty = Math.max(0, Number(arqueoState.bills[d] || 0));
+          return `
+            <div class="arqueo-bill-row">
+              <span class="arqueo-bill-label">$${d.toLocaleString('es-AR')}</span>
+              <div class="arqueo-qty-controls">
+                <button type="button" class="btn-bill-step" data-denom="${d}" data-delta="-1">−</button>
+                <input type="number" min="0" step="1" class="arqueo-qty-input" data-denom-input="${d}" value="${qty}" />
+                <button type="button" class="btn-bill-step" data-denom="${d}" data-delta="1">+</button>
+              </div>
+              <span class="arqueo-bill-sub" id="arqueoSub_${d}">${formatMoney(qty * d)}</span>
+            </div>
+          `;
+        }).join('');
+
+        billsList.querySelectorAll('.btn-bill-step').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = Number(btn.dataset.denom);
+            const delta = Number(btn.dataset.delta);
+            const next = Math.max(0, Number(arqueoState.bills[d] || 0) + delta);
+            arqueoState.bills[d] = next;
+            const inp = billsList.querySelector(`[data-denom-input="${d}"]`);
+            const sub = document.getElementById(`arqueoSub_${d}`);
+            if (inp) inp.value = next;
+            if (sub) sub.textContent = formatMoney(next * d);
+            saveArqueoState();
+            renderArqueoSummary();
+          });
+        });
+
+        billsList.querySelectorAll('.arqueo-qty-input').forEach(inp => {
+          inp.addEventListener('input', () => {
+            const d = Number(inp.dataset.denomInput);
+            const val = Math.max(0, parseInt(inp.value, 10) || 0);
+            arqueoState.bills[d] = val;
+            const sub = document.getElementById(`arqueoSub_${d}`);
+            if (sub) sub.textContent = formatMoney(val * d);
+            saveArqueoState();
+            renderArqueoSummary();
+          });
+        });
+
+        const bindField = (id, key, isNumber = false) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.value = arqueoState[key] !== undefined && arqueoState[key] !== null ? arqueoState[key] : '';
+          el.addEventListener('input', () => {
+            arqueoState[key] = isNumber ? (el.value === '' ? (key === 'esperado' ? '' : 0) : Math.max(0, Number(el.value) || 0)) : el.value;
+            saveArqueoState();
+            renderArqueoSummary();
+          });
+        };
+
+        bindField('arqueoFecha', 'fecha', false);
+        bindField('arqueoTurno', 'turno', false);
+        bindField('arqueoCajero', 'cajero', false);
+        bindField('arqueoCoinsInput', 'coins', true);
+        bindField('arqueoCloseMp', 'mp', true);
+        bindField('arqueoCloseBbva', 'bbva', true);
+        bindField('arqueoClosePeya', 'peya', true);
+        bindField('arqueoCloseOtros', 'otros', true);
+        bindField('arqueoCajaInicial', 'cajaInicial', true);
+        bindField('arqueoEsperado', 'esperado', true);
+        bindField('arqueoNotas', 'notas', false);
+
+        renderArqueoSummary();
+      }
+      initArqueoUi();
+
+      window.copePrintArqueo = function() {
+        if (!els.ticketPrintArea) return;
+        const t = computeArqueoTotals();
+        const nowStr = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + ' hs';
+        const fechaDisplay = arqueoState.fecha || getTodayIsoDate();
+
+        const billRowsHtml = ARQUEO_DENOMS
+          .filter(d => Number(arqueoState.bills[d] || 0) > 0)
+          .map(d => {
+            const q = Number(arqueoState.bills[d] || 0);
+            return `
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:2px;">
+                <span>${q} x $${d.toLocaleString('es-AR')}</span>
+                <span>${formatMoney(q * d)}</span>
+              </div>
+            `;
+          }).join('');
+
+        const html = `
+          <div style="text-align:center; border-bottom:2px dashed #000; padding-bottom:8px; margin-bottom:8px;">
+            <div style="font-size:16px; font-weight:900;">COPE BURGERS</div>
+            <div style="font-size:11px;">Puerto Madero · Macacha Güemes 260</div>
+            <div style="font-size:14px; font-weight:900; margin-top:4px;">ARQUEO Y CIERRE DE CAJA</div>
+          </div>
+          <div style="font-size:12px; border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:8px;">
+            <div><b>Fecha:</b> ${escapeHtml(fechaDisplay)} · <b>Hora:</b> ${nowStr}</div>
+            <div><b>Turno:</b> ${escapeHtml(arqueoState.turno || 'No especificado')}</div>
+            <div><b>Cajero:</b> ${escapeHtml(arqueoState.cajero || 'No especificado')}</div>
+          </div>
+          <div style="border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:8px;">
+            <div style="font-weight:900; font-size:12px; margin-bottom:4px;">DETALLE EFECTIVO (ARS):</div>
+            ${billRowsHtml || '<div style="font-size:11px;">Sin billetes cargados</div>'}
+            ${t.coins > 0 ? `
+              <div style="display:flex; justify-content:space-between; font-size:12px;">
+                <span>Monedas / Otros:</span>
+                <span>${formatMoney(t.coins)}</span>
+              </div>
+            ` : ''}
+            <div style="display:flex; justify-content:space-between; font-weight:900; font-size:13px; border-top:1px solid #000; margin-top:4px; padding-top:4px;">
+              <span>TOTAL EFECTIVO:</span>
+              <span>${formatMoney(t.cashTotal)}</span>
+            </div>
+            ${t.cajaInicial > 0 ? `
+              <div style="display:flex; justify-content:space-between; font-size:11px;">
+                <span>(-) Caja Inicial:</span>
+                <span>${formatMoney(t.cajaInicial)}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-weight:900; font-size:12px;">
+                <span>EFECTIVO NETO:</span>
+                <span>${formatMoney(t.netCash)}</span>
+              </div>
+            ` : ''}
+            ${t.hasExpected ? `
+              <div style="display:flex; justify-content:space-between; font-size:11px; margin-top:2px;">
+                <span>Esperado Sistema:</span>
+                <span>${formatMoney(t.expectedVal)}</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-weight:900; font-size:12px;">
+                <span>Diferencia:</span>
+                <span>${t.diff >= 0 ? '+' : '-'}${formatMoney(Math.abs(t.diff))}</span>
+              </div>
+            ` : ''}
+          </div>
+          <div style="border-bottom:1px dashed #000; padding-bottom:6px; margin-bottom:8px; font-size:12px;">
+            <div style="font-weight:900; margin-bottom:4px;">CIERRES DIGITALES / OTROS:</div>
+            <div style="display:flex; justify-content:space-between;"><span>Mercado Pago:</span><span>${formatMoney(t.mp)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>BBVA:</span><span>${formatMoney(t.bbva)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>PedidosYa:</span><span>${formatMoney(t.peya)}</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Otros:</span><span>${formatMoney(t.otros)}</span></div>
+            <div style="display:flex; justify-content:space-between; font-weight:900; border-top:1px solid #000; margin-top:4px; padding-top:4px;">
+              <span>TOTAL DIGITALES:</span>
+              <span>${formatMoney(t.digitalTotal)}</span>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:16px; font-weight:900; margin-bottom:8px;">
+            <span>TOTAL GENERAL:</span>
+            <span>${formatMoney(t.grandTotal)}</span>
+          </div>
+          ${arqueoState.notas ? `<div style="font-size:11px; font-style:italic; margin-bottom:10px;"><b>Obs:</b> ${escapeHtml(arqueoState.notas)}</div>` : ''}
+          <div style="margin-top:24px; border-top:1px solid #000; padding-top:4px; text-align:center; font-size:11px;">
+            Firma Cajero / Encargado
+          </div>
+        `;
+
+        els.ticketPrintArea.innerHTML = html;
+        window.print();
+      };
+
+      window.copeCopyArqueo = function() {
+        const t = computeArqueoTotals();
+        const lines = [
+          `💵 *ARQUEO Y CIERRE DE CAJA · COPE MADERO*`,
+          `📅 Fecha: ${arqueoState.fecha || getTodayIsoDate()}`,
+          `🕒 Turno: ${arqueoState.turno || '-'} | 👤 Cajero: ${arqueoState.cajero || '-'}`,
+          `-----------------------------`,
+          `💵 Efectivo Contado: ${formatMoney(t.cashTotal)}`,
+          `🏦 Caja Inicial: ${formatMoney(t.cajaInicial)}`,
+          `💰 Efectivo Neto: ${formatMoney(t.netCash)}`,
+          `⚡ Mercado Pago: ${formatMoney(t.mp)}`,
+          `🏦 BBVA: ${formatMoney(t.bbva)}`,
+          `🛵 PedidosYa: ${formatMoney(t.peya)}`,
+          `🧾 Otros: ${formatMoney(t.otros)}`,
+          `-----------------------------`,
+          `✅ *TOTAL GENERAL: ${formatMoney(t.grandTotal)}*`
+        ];
+        if (arqueoState.notas) lines.push(`📝 Obs: ${arqueoState.notas}`);
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showCajaToast('📋 Resumen de arqueo copiado.'));
+        } else {
+          copyTextFallback(text);
+          showCajaToast('📋 Resumen de arqueo copiado.');
+        }
+      };
+
+      window.copeResetArqueo = function() {
+        if (!confirm('¿Limpiar todos los billetes y montos para iniciar un nuevo arqueo?')) return;
+        arqueoState = {
+          fecha: getTodayIsoDate(),
+          turno: '',
+          cajero: '',
+          bills: {},
+          coins: 0,
+          mp: 0,
+          bbva: 0,
+          peya: 0,
+          otros: 0,
+          cajaInicial: 0,
+          esperado: '',
+          notas: ''
+        };
+        saveArqueoState();
+        initArqueoUi();
+        showCajaToast('🗑️ Arqueo reiniciado.');
+      };
 
       if (els.btnRefreshAll) {
         els.btnRefreshAll.addEventListener('click', () => {
