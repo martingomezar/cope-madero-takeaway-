@@ -1768,6 +1768,9 @@
       <button id="tabBtnArqueo" type="button" class="tab-btn">
         <span>💵 Arqueo de Caja</span>
       </button>
+      <button id="tabBtnTurnos" type="button" class="tab-btn">
+        <span>📅 Turnos del Mes</span>
+      </button>
       <button id="btnRefreshAll" type="button" class="btn-refresh" title="Actualizar datos ahora">
         <span>↻ Actualizar</span>
       </button>
@@ -2046,6 +2049,33 @@
       </div>
     </section>
 
+    <!-- SECCIÓN 4: TURNOS DEL MES -->
+    <section id="turnosViewSection" style="display:none;">
+      <div class="arqueo-card" style="margin-bottom:16px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="turnoBtnPrev" type="button" class="btn-apply-time" style="padding:6px 12px; font-size:13px;">◀ Mes anterior</button>
+            <span id="turnoMonthTitle" style="font-weight:900; font-size:16px; color:#ffffff; min-width:170px; text-align:center; display:inline-block;">Mes Año</span>
+            <button id="turnoBtnNext" type="button" class="btn-apply-time" style="padding:6px 12px; font-size:13px;">Mes siguiente ▶</button>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button id="turnoBtnHoy" type="button" class="btn-apply-time" style="padding:6px 12px; font-size:13px;">Hoy</button>
+            <button id="turnoBtnRefresh" type="button" class="btn-apply-time" style="padding:6px 12px; font-size:13px;">↻ Actualizar</button>
+          </div>
+        </div>
+        <div id="turnoHoyResumen" style="font-size:13px; color:#cbd5e1; margin-bottom:10px; min-height:20px;">Cargando turnos...</div>
+      </div>
+
+      <div class="arqueo-card">
+        <div style="font-size:13px; font-weight:900; color:#ffffff; margin-bottom:10px;">Calendario mensual · Lunes a Domingo</div>
+        <div id="turnoCalendarioGrid" style="display:grid; grid-template-columns:repeat(7,1fr); gap:6px;"></div>
+        <div id="turnoCalendarioVacio" class="empty-state" style="padding:32px 20px;">
+          <div class="empty-state-icon">📅</div>
+          <p>Sin turnos programados para este mes.</p>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ÁREA DE IMPRESIÓN DE COMANDAS TÉRMICAS 80MM (OCULTO EN PANTALLA, ACTIVO EN PRINT) -->
@@ -2109,12 +2139,14 @@
         tabBtnKds: document.getElementById('tabBtnKds'),
         tabBtnPayments: document.getElementById('tabBtnPayments'),
         tabBtnArqueo: document.getElementById('tabBtnArqueo'),
+        tabBtnTurnos: document.getElementById('tabBtnTurnos'),
         badgeKdsCount: document.getElementById('badgeKdsCount'),
         badgePaymentsCount: document.getElementById('badgePaymentsCount'),
         btnRefreshAll: document.getElementById('btnRefreshAll'),
         kdsViewSection: document.getElementById('kdsViewSection'),
         paymentsViewSection: document.getElementById('paymentsViewSection'),
         arqueoViewSection: document.getElementById('arqueoViewSection'),
+        turnosViewSection: document.getElementById('turnosViewSection'),
         kdsFilterChips: document.getElementById('kdsFilterChips'),
         kdsTicketsGrid: document.getElementById('kdsTicketsGrid'),
         ticketPrintArea: document.getElementById('ticketPrintArea'),
@@ -3343,9 +3375,11 @@
         if (els.tabBtnKds) els.tabBtnKds.classList.toggle('active', tabName === 'kds');
         if (els.tabBtnPayments) els.tabBtnPayments.classList.toggle('active', tabName === 'payments');
         if (els.tabBtnArqueo) els.tabBtnArqueo.classList.toggle('active', tabName === 'arqueo');
+        if (els.tabBtnTurnos) els.tabBtnTurnos.classList.toggle('active', tabName === 'turnos');
         if (els.kdsViewSection) els.kdsViewSection.style.display = tabName === 'kds' ? 'block' : 'none';
         if (els.paymentsViewSection) els.paymentsViewSection.style.display = tabName === 'payments' ? 'block' : 'none';
         if (els.arqueoViewSection) els.arqueoViewSection.style.display = tabName === 'arqueo' ? 'block' : 'none';
+        if (els.turnosViewSection) els.turnosViewSection.style.display = tabName === 'turnos' ? 'block' : 'none';
       }
 
       if (els.tabBtnKds) {
@@ -3365,6 +3399,13 @@
       if (els.tabBtnArqueo) {
         els.tabBtnArqueo.addEventListener('click', () => {
           setMainTab('arqueo');
+        });
+      }
+
+      if (els.tabBtnTurnos) {
+        els.tabBtnTurnos.addEventListener('click', () => {
+          setMainTab('turnos');
+          turnoInit();
         });
       }
 
@@ -3934,6 +3975,139 @@
       }
 
       // Inicialización visual de controles de sonido
+      // =========================================================================
+      // TURNOS DEL MES (Panel Caja)
+      // =========================================================================
+      let turnoMonth = '';
+      let turnoTurnos = [];
+      const TURNOS_API = '/api/turnos';
+
+      function turnoTodayYmd() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function turnoMonthLabel(ymm) {
+        const [y, m] = ymm.split('-').map(Number);
+        const nombres = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+        return (nombres[m - 1] || '') + ' ' + y;
+      }
+
+      async function turnoFetch(month) {
+        try {
+          const res = await fetch(TURNOS_API + '?month=' + encodeURIComponent(month), {
+            headers: { 'x-caja-pin': savedPin },
+            cache: 'no-store'
+          });
+          if (!res.ok) return [];
+          const data = await res.json();
+          return Array.isArray(data && data.turnos) ? data.turnos : [];
+        } catch (e) {
+          console.warn('Error cargando turnos caja:', e);
+          return [];
+        }
+      }
+
+      function turnoRender() {
+        const grid = document.getElementById('turnoCalendarioGrid');
+        const vacio = document.getElementById('turnoCalendarioVacio');
+        const hoyResumen = document.getElementById('turnoHoyResumen');
+        const title = document.getElementById('turnoMonthTitle');
+        if (!grid) return;
+        title.textContent = turnoMonthLabel(turnoMonth);
+
+        const [y, m] = turnoMonth.split('-').map(Number);
+        const firstDay = new Date(y, m - 1, 1);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const startOffset = (firstDay.getDay() + 6) % 7; // lunes=0
+        const hoy = turnoTodayYmd();
+
+        const byDay = {};
+        (turnoTurnos || []).forEach((t) => {
+          if (!byDay[t.fecha]) byDay[t.fecha] = [];
+          byDay[t.fecha].push(t);
+        });
+
+        const totalTurnos = turnoTurnos.length;
+        if (vacio) vacio.style.display = totalTurnos ? 'none' : 'block';
+
+        const hoyTurnos = byDay[hoy] || [];
+        if (hoyResumen) {
+          if (hoyTurnos.length) {
+            const partes = hoyTurnos.map((t) =>
+              escapeHtml(t.empleadoNombre) + ' (' + t.horaInicio + '-' + t.horaFin + ')' + (t.puesto ? ' · ' + escapeHtml(t.puesto) : '')
+            );
+            hoyResumen.textContent = 'Hoy trabajan: ' + partes.join(', ');
+            hoyResumen.style.color = '#4ade80';
+            hoyResumen.style.fontWeight = '800';
+          } else {
+            hoyResumen.textContent = 'Hoy no hay turnos programados.';
+            hoyResumen.style.color = '#94a3b8';
+            hoyResumen.style.fontWeight = '600';
+          }
+        }
+
+        let html = '';
+        const dias = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do'];
+        dias.forEach((d) => {
+          html += '<div style="background:#1e293b; border:1px solid var(--border-color); color:#94a3b8; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; text-align:center; padding:8px 4px; border-radius:8px;">' + d + '</div>';
+        });
+        for (let i = 0; i < startOffset; i++) {
+          html += '<div style="border:1px solid var(--border-color); border-radius:8px; min-height:110px;"></div>';
+        }
+        for (let dia = 1; dia <= daysInMonth; dia++) {
+          const fecha = y + '-' + String(m).padStart(2, '0') + '-' + String(dia).padStart(2, '0');
+          const esHoy = fecha === hoy;
+          const turnosDia = byDay[fecha] || [];
+          let turnosHtml = '';
+          turnosDia.forEach((t) => {
+            turnosHtml += '<div style="margin:4px 0; background:rgba(0,71,187,0.2); border:1px solid rgba(0,71,187,0.4); border-radius:8px; padding:6px 8px;">' +
+              '<div style="font-size:12px; font-weight:800; color:#ffffff; margin-bottom:2px;">' + escapeHtml(t.empleadoNombre) + '</div>' +
+              '<div style="font-size:11.5px; font-family:\'JetBrains Mono\',monospace; color:#93c5fd;">' + t.horaInicio + ' - ' + t.horaFin + '</div>' +
+              (t.puesto ? '<div style="font-size:10.5px; color:#38bdf8; font-weight:700; margin-top:2px;">' + escapeHtml(t.puesto) + '</div>' : '') +
+              '</div>';
+          });
+          html += '<div class="turno-dia-cell ' + (esHoy ? 'turno-dia-hoy' : '') + '" style="border:1px solid var(--border-color); border-radius:8px; padding:8px 6px; min-height:110px; ' + (esHoy ? 'border-color:var(--cope-blue); background:rgba(0,71,187,0.12);' : 'background:var(--bg-card);') + ' display:flex; flex-direction:column; gap:4px;">' +
+            '<div style="display:flex; justify-content:space-between; align-items:flex-start;">' +
+            '<div style="font-size:13px; font-weight:900; color:' + (esHoy ? '#38bdf8' : '#cbd5e1') + ';">' + dia + '</div>' +
+            (esHoy ? '<span style="font-size:10px; background:var(--cope-blue); color:#ffffff; padding:1px 5px; border-radius:6px;">HOY</span>' : '') +
+            '</div>' +
+            (turnosHtml || '<div style="font-size:11px; color:#64748b; margin-top:6px;">—</div>') +
+            '</div>';
+        }
+        grid.innerHTML = html;
+      }
+
+      async function turnoLoad(month) {
+        turnoMonth = month;
+        turnoTurnos = await turnoFetch(month);
+        turnoRender();
+      }
+
+      function turnoShiftMonth(delta) {
+        const [y, m] = turnoMonth.split('-').map(Number);
+        const date = new Date(y, m - 1 + delta, 1);
+        const ny = date.getFullYear();
+        const nm = String(date.getMonth() + 1).padStart(2, '0');
+        turnoLoad(ny + '-' + nm);
+      }
+
+      function turnoInit() {
+        const d = new Date();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        turnoLoad(d.getFullYear() + '-' + mm);
+      }
+
+      if (document.getElementById('turnoBtnPrev')) {
+        document.getElementById('turnoBtnPrev').addEventListener('click', () => turnoShiftMonth(-1));
+        document.getElementById('turnoBtnNext').addEventListener('click', () => turnoShiftMonth(1));
+        document.getElementById('turnoBtnHoy').addEventListener('click', turnoInit);
+        document.getElementById('turnoBtnRefresh').addEventListener('click', () => turnoLoad(turnoMonth));
+      }
+
       updateSoundButtonsUi();
 
       // Inicialización: Verificar si ya está autorizada esta máquina
