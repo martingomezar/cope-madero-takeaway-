@@ -8,6 +8,11 @@ const NTFY_TOPIC = process.env.TURNOS_TOPIC || 'cope-madero-turnos-v1';
 
 // Memoria volátil en el worker serverless (fallback rápido / respuestas instantáneas)
 let serverlessMemoryTurnos = [];
+let serverlessMemoryFichador = {
+  updatedAt: null,
+  activeShifts: [],
+  recentShifts: []
+};
 
 function genId() {
   return 'TURN-' + Date.now().toString() + '-' + Math.floor(Math.random() * 9000 + 1000);
@@ -78,9 +83,30 @@ export default async function handler(req, res) {
     }
   }
 
+  async function publishFichadorToNtfy(fichador) {
+    try {
+      await fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+        method: 'POST',
+        headers: {
+          'Title': 'Fichador actualizado',
+          'Tags': 'busts_in_silhouette,clock',
+          'Priority': 'min'
+        },
+        body: JSON.stringify({
+          event: 'fichador_updated',
+          updated_at: new Date().toISOString(),
+          fichador
+        })
+      });
+    } catch (e) {
+      console.warn('No se pudo publicar fichador en ntfy:', e.message);
+    }
+  }
+
   // Leer el último snapshot desde ntfy (historial) y actualizar caché en memoria
   async function readFromNtfy() {
     let latestSnapshot = null;
+    let latestFichador = null;
     try {
       const ntfyRes = await fetch(`https://ntfy.sh/${NTFY_TOPIC}/json?poll=1&since=all`, {
         cache: 'no-store'
@@ -96,6 +122,8 @@ export default async function handler(req, res) {
               const payload = JSON.parse(msgObj.message);
               if (payload.event === 'turnos_updated' && Array.isArray(payload.turnos)) {
                 latestSnapshot = payload.turnos.map(normalizeTurno).filter(Boolean);
+              } else if (payload.event === 'fichador_updated' && payload.fichador) {
+                latestFichador = payload.fichador;
               }
             }
           } catch (pErr) {
@@ -109,6 +137,13 @@ export default async function handler(req, res) {
     if (latestSnapshot !== null) {
       serverlessMemoryTurnos = latestSnapshot;
     }
+    if (latestFichador !== null) {
+      serverlessMemoryFichador = {
+        updatedAt: latestFichador.updatedAt || null,
+        activeShifts: Array.isArray(latestFichador.activeShifts) ? latestFichador.activeShifts : [],
+        recentShifts: Array.isArray(latestFichador.recentShifts) ? latestFichador.recentShifts : serverlessMemoryFichador.recentShifts
+      };
+    }
     return serverlessMemoryTurnos;
   }
 
@@ -117,28 +152,53 @@ export default async function handler(req, res) {
     try {
       const all = await readFromNtfy();
       let filtered = all;
+      let filteredRecent = serverlessMemoryFichador.recentShifts || [];
       if (month) {
         const m = String(month).trim();
         if (/^\d{4}-\d{2}$/.test(m)) {
           filtered = all.filter((t) => String(t.fecha || '').startsWith(m));
+          filteredRecent = filteredRecent.filter((s) => String(s.fecha || '').startsWith(m));
         }
       }
       filtered.sort((a, b) =>
         (a.fecha || '').localeCompare(b.fecha) || (a.horaInicio || '').localeCompare(b.horaInicio)
       );
-      return res.status(200).json({ ok: true, turnos: filtered });
+      return res.status(200).json({
+        ok: true,
+        turnos: filtered,
+        fichador: {
+          updatedAt: serverlessMemoryFichador.updatedAt,
+          activeShifts: serverlessMemoryFichador.activeShifts || [],
+          recentShifts: filteredRecent
+        }
+      });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }
   }
 
-  // ============ POST /api/turnos (crear/actualizar uno o lote) ============
+  // ============ POST /api/turnos (crear/actualizar uno o lote, o snapshot fichador) ============
   if (req.method === 'POST') {
     if (!isAuthorized(req)) {
       return res.status(401).json({ error: 'No autorizado. Se requiere x-caja-pin o x-kiosk-token.' });
     }
     try {
       const body = req.body || {};
+
+      if (body.fichadorSnapshot && typeof body.fichadorSnapshot === 'object') {
+        await readFromNtfy();
+        const snap = body.fichadorSnapshot;
+        const activeShifts = Array.isArray(snap.activeShifts) ? snap.activeShifts : [];
+        const recentShifts = Array.isArray(snap.recentShifts) ? snap.recentShifts : (serverlessMemoryFichador.recentShifts || []);
+        serverlessMemoryFichador = {
+          updatedAt: snap.updatedAt || new Date().toISOString(),
+          activeShifts,
+          recentShifts
+        };
+        await publishFichadorToNtfy(serverlessMemoryFichador);
+        return res.status(200).json({ ok: true, fichador: serverlessMemoryFichador });
+      }
+
       const incoming = body.turnos ? [...body.turnos] : (body.turno ? [body.turno] : []);
       if (!incoming.length) {
         return res.status(400).json({ error: 'Se esperaba turno o turnos: [...]' });
