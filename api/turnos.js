@@ -30,14 +30,18 @@ function normalizeTurno(t) {
   const fecha = String(t.fecha || '').trim();
   const empleadoId = String(t.empleadoId || '').trim();
   const empleadoNombre = String(t.empleadoNombre || 'Empleado').trim();
-  const horaInicio = String(t.horaInicio || '').trim();
-  const horaFin = String(t.horaFin || '').trim();
-  if (!fecha || !empleadoId || !empleadoNombre || !horaInicio || !horaFin) return null;
+  const franco = Boolean(t.franco || t.tipo === 'franco');
+  const horaInicio = franco ? '' : String(t.horaInicio || '').trim();
+  const horaFin = franco ? '' : String(t.horaFin || '').trim();
+  if (!fecha || !empleadoId || !empleadoNombre) return null;
+  if (!franco && (!horaInicio || !horaFin)) return null;
   return {
     id,
     fecha,
     empleadoId,
     empleadoNombre,
+    tipo: franco ? 'franco' : 'turno',
+    franco,
     horaInicio,
     horaFin,
     puesto: t.puesto ? String(t.puesto).trim() : '',
