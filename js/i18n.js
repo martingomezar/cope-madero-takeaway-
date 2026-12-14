@@ -566,25 +566,25 @@ window.COPE_I18N = (function () {
     'nuggets-10': {
       en: {
         name: 'Chicken Nuggets (10 pcs)',
-        description: '10 golden, extra-crispy chicken nuggets served in our Cope bag.',
-        badge: '10 Pieces 🍗'
+        description: '10 golden, extra-crispy tempura-battered chicken nuggets served in our Cope bag.',
+        badge: '10 Pieces · Tempura 🍗'
       },
       pt: {
         name: 'Nuggets de Frango (10 un.)',
-        description: '10 nuggets de frango dourados e super crocantes no saquinho Cope.',
-        badge: '10 Unidades 🍗'
+        description: '10 nuggets de frango empanados em tempurá, dourados e super crocantes no saquinho Cope.',
+        badge: '10 Unidades · Tempurá 🍗'
       }
     },
     'nuggets-10-papas': {
       en: {
         name: 'Chicken Nuggets (10 pcs) + French Fries',
-        description: '10 golden, crispy chicken nuggets served with a portion of Cope French Fries.',
-        badge: '10 pcs + Fries 🍗🍟'
+        description: '10 golden, extra-crispy tempura-battered chicken nuggets served with a portion of Cope French Fries.',
+        badge: '10 pcs Tempura + Fries 🍗🍟'
       },
       pt: {
         name: 'Nuggets de Frango (10 un.) + Batatas Fritas',
-        description: '10 nuggets de frango dourados e crocantes acompanhados de uma porção de Batatas Fritas Cope.',
-        badge: '10 un. + Batatas 🍗🍟'
+        description: '10 nuggets de frango empanados em tempurá, dourados e super crocantes, acompanhados de uma porção de Batatas Fritas Cope.',
+        badge: '10 un. Tempurá + Batatas 🍗🍟'
       }
     },
     'pepsi-lata': {
