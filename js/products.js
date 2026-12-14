@@ -18,7 +18,7 @@ window.COPE_CATEGORIES = [
   { id: 'dobles', label: 'Burgers Dobles', icon: '🍔🍔' },
   { id: 'combos', label: 'Combos con Bebida', icon: '🍟🥤' },
   { id: 'veggie', label: 'Not Burger 🌱', icon: '🌱' },
-  { id: 'acompanamientos', label: 'Papas Fritas', icon: '🍟' },
+  { id: 'acompanamientos', label: 'Papas y Nuggets', icon: '🍟' },
   { id: 'bebidas', label: 'Bebidas', icon: '🥤' }
 ];
 
@@ -311,6 +311,28 @@ window.COPE_PRODUCTS = [
     badge: 'Crujientes 🍟',
     image: 'img/papas-fritas.jpeg',
     price: 5000,
+    canAddExtraCheddar: true,
+    extraCheddarPrice: 2000
+  },
+  {
+    id: 'nuggets-10',
+    name: 'Nuggets x 10 un.',
+    category: 'acompanamientos',
+    description: '10 nuggets de pollo dorados y súper crocantes en nuestra bolsita Cope.',
+    badge: '10 Unidades 🍗',
+    image: 'img/nuggets-cope.jpg',
+    price: 11500,
+    canAddExtraCheddar: true,
+    extraCheddarPrice: 2000
+  },
+  {
+    id: 'nuggets-10-papas',
+    name: 'Nuggets x 10 un. + Papas Fritas',
+    category: 'acompanamientos',
+    description: '10 nuggets de pollo dorados y crocantes acompañados con una porción de Papas Fritas Cope.',
+    badge: '10 un. + Papas 🍗🍟',
+    image: 'img/nuggets-cope.jpg',
+    price: 15500,
     canAddExtraCheddar: true,
     extraCheddarPrice: 2000
   },

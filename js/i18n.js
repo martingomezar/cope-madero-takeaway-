@@ -28,7 +28,7 @@ window.COPE_I18N = (function () {
       cat_dobles: 'Burgers Dobles',
       cat_combos: 'Combos con Bebida',
       cat_veggie: 'Not Burger 🌱',
-      cat_acompanamientos: 'Papas Fritas',
+      cat_acompanamientos: 'Papas y Nuggets',
       cat_bebidas: 'Bebidas',
 
       // Spotlight Promos
@@ -147,7 +147,7 @@ window.COPE_I18N = (function () {
       cat_dobles: 'Double Burgers',
       cat_combos: 'Combos with Drink',
       cat_veggie: 'Not Burger 🌱',
-      cat_acompanamientos: 'French Fries',
+      cat_acompanamientos: 'Fries & Nuggets',
       cat_bebidas: 'Drinks',
 
       // Spotlight Promos
@@ -266,7 +266,7 @@ window.COPE_I18N = (function () {
       cat_dobles: 'Hambúrgueres Duplos',
       cat_combos: 'Combos com Bebida',
       cat_veggie: 'Not Burger 🌱',
-      cat_acompanamientos: 'Batatas Fritas',
+      cat_acompanamientos: 'Batatas e Nuggets',
       cat_bebidas: 'Bebidas',
 
       // Spotlight Promos
@@ -563,6 +563,30 @@ window.COPE_I18N = (function () {
         badge: 'Acompanhamento'
       }
     },
+    'nuggets-10': {
+      en: {
+        name: 'Chicken Nuggets (10 pcs)',
+        description: '10 golden, extra-crispy chicken nuggets served in our Cope bag.',
+        badge: '10 Pieces 🍗'
+      },
+      pt: {
+        name: 'Nuggets de Frango (10 un.)',
+        description: '10 nuggets de frango dourados e super crocantes no saquinho Cope.',
+        badge: '10 Unidades 🍗'
+      }
+    },
+    'nuggets-10-papas': {
+      en: {
+        name: 'Chicken Nuggets (10 pcs) + French Fries',
+        description: '10 golden, crispy chicken nuggets served with a portion of Cope French Fries.',
+        badge: '10 pcs + Fries 🍗🍟'
+      },
+      pt: {
+        name: 'Nuggets de Frango (10 un.) + Batatas Fritas',
+        description: '10 nuggets de frango dourados e crocantes acompanhados de uma porção de Batatas Fritas Cope.',
+        badge: '10 un. + Batatas 🍗🍟'
+      }
+    },
     'pepsi-lata': {
       en: {
         name: 'Pepsi Can 354ml',
@@ -611,6 +635,18 @@ window.COPE_I18N = (function () {
       pt: {
         name: 'Água Mineral com Gás 500ml',
         description: 'Água mineral com gás em garrafa de 500ml.'
+      }
+    },
+    'cerveza-quilmes-tirada': {
+      en: {
+        name: 'Quilmes Draft Beer',
+        description: 'Ice-cold Quilmes draft beer.',
+        badge: '🍻 Draft'
+      },
+      pt: {
+        name: 'Chopp Quilmes',
+        description: 'Chopp Quilmes bem gelado.',
+        badge: '🍻 Chopp'
       }
     }
   };
