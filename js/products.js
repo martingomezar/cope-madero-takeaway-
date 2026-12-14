@@ -389,5 +389,23 @@ window.COPE_PRODUCTS = [
     badge: '🍻 Tirada',
     image: 'img/quilmes-tirada.png',
     price: 5000
+  },
+  {
+    id: 'corona-cero-330',
+    name: 'Cerveza Corona 0% Porrón 330cc',
+    category: 'bebidas',
+    description: 'Cerveza Corona Cero 0.0% sin alcohol en porrón de 330cc, bien helada.',
+    badge: '0.0% Sin Alcohol 🍺',
+    image: 'img/corona-cero-330.jpg',
+    price: 5000
+  },
+  {
+    id: 'michelob-lata-473',
+    name: 'Cerveza Michelob Ultra Lata 473cc',
+    category: 'bebidas',
+    description: 'Cerveza Michelob Ultra liviana y refrescante en lata de 473cc, bien helada.',
+    badge: 'Lata 473cc 🍺',
+    image: 'img/michelob-lata-473.jpg',
+    price: 5000
   }
 ];

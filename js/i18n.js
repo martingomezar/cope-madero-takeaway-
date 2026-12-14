@@ -648,6 +648,30 @@ window.COPE_I18N = (function () {
         description: 'Chopp Quilmes bem gelado.',
         badge: '🍻 Chopp'
       }
+    },
+    'corona-cero-330': {
+      en: {
+        name: 'Corona 0.0% Bottle 330ml',
+        description: 'Ice-cold Corona Cero 0.0% non-alcoholic beer in 330ml glass bottle.',
+        badge: '0.0% Non-Alcoholic 🍺'
+      },
+      pt: {
+        name: 'Cerveja Corona 0% Long Neck 330ml',
+        description: 'Cerveja Corona Cero 0.0% sem álcool em garrafa 330ml, bem gelada.',
+        badge: '0.0% Sem Álcool 🍺'
+      }
+    },
+    'michelob-lata-473': {
+      en: {
+        name: 'Michelob Ultra Can 473ml',
+        description: 'Light and crisp Michelob Ultra beer in chilled 473ml can.',
+        badge: '473ml Can 🍺'
+      },
+      pt: {
+        name: 'Cerveja Michelob Ultra Lata 473ml',
+        description: 'Cerveja Michelob Ultra leve e refrescante em lata 473ml, bem gelada.',
+        badge: 'Lata 473ml 🍺'
+      }
     }
   };
 
