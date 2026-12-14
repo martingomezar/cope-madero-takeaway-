@@ -331,7 +331,7 @@ window.COPE_PRODUCTS = [
     category: 'acompanamientos',
     description: '10 nuggets de pollo dorados y crocantes acompañados con una porción de Papas Fritas Cope.',
     badge: '10 un. + Papas 🍗🍟',
-    image: 'img/nuggets-cope.jpg',
+    image: 'img/nuggets-papas-cope.jpg',
     price: 15500,
     canAddExtraCheddar: true,
     extraCheddarPrice: 2000
