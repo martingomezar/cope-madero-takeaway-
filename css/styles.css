@@ -2476,10 +2476,20 @@ body {
   color: #002d62;
 }
 
+.header-flags-bar {
+  background: rgba(0, 25, 61, 0.78);
+  border: 1px solid rgba(147, 213, 240, 0.4);
+}
+
 .flag-chip {
-  background: rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
-  border-color: rgba(255, 255, 255, 0.22);
+  background: transparent;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.flag-chip:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
 }
 
 .flag-chip.active {
