@@ -2384,36 +2384,57 @@ button:disabled,
 }
 
 /* ==========================================================================
-   MODO CARTA DIGITAL — ESTÉTICA CLASSIC AMERICAN DINER (INSPIRADA EN IN-N-OUT)
+   MODO CARTA DIGITAL — ESTÉTICA BOLD BURGER HOUSE (INSPIRADA EN FATBURGER)
+   Charcoal (#141619) · Golden Yellow (#ffc220) · Burger Red (#d9232e) · Cope Blue (#0047bb)
    ========================================================================== */
 body {
-  background-color: #faf7f0;
+  background-color: #f3f1ec;
+  color: #141619;
   padding-bottom: 36px;
 }
 
 .site-header {
   background: #ffffff;
-  border-bottom: 3px solid var(--cope-blue);
+  border-bottom: 4px solid #141619;
 }
 
 .site-header .cope-packaging-stripes {
-  height: 24px;
+  height: 18px;
   background: repeating-linear-gradient(
     90deg,
-    var(--cope-blue) 0,
-    var(--cope-blue) 12px,
-    #ffffff 12px,
-    #ffffff 24px
+    #d9232e 0,
+    #d9232e 18px,
+    #ffc220 18px,
+    #ffc220 36px,
+    #141619 36px,
+    #141619 54px
   );
-  border-bottom: 2px solid var(--cope-blue-dark);
+  border-bottom: 2px solid #141619;
+}
+
+.header-location-link {
+  background: #141619;
+  color: #ffc220;
+  border-color: #141619;
+}
+
+.header-location-link:hover {
+  background: #27272a;
+  color: #ffffff;
+}
+
+.flag-chip.active {
+  background: #141619;
+  color: #ffc220;
+  border-color: #141619;
 }
 
 .takeaway-notice-banner {
-  background: var(--cope-blue);
+  background: #141619;
   color: #ffffff;
-  border: 2px solid var(--cope-blue-dark);
-  border-radius: 9999px;
-  box-shadow: 0 3px 0 rgba(0, 45, 98, 0.22);
+  border: 2px solid #ffc220;
+  border-radius: 12px;
+  box-shadow: 0 4px 0 rgba(20, 22, 25, 0.22);
 }
 
 .takeaway-notice-banner .notice-text,
@@ -2421,25 +2442,54 @@ body {
   color: #ffffff;
 }
 
+.takeaway-notice-banner strong {
+  color: #ffc220;
+}
+
 .menu-nav-stage {
-  background: rgba(250, 247, 240, 0.94);
-  border-bottom: 2px solid #e2dccb;
+  background: #141619;
+  border-bottom: 3px solid #ffc220;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.search-input {
+  background: #23262b;
+  color: #ffffff;
+  border: 1.5px solid #3f434a;
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
+}
+
+.search-input:focus {
+  border-color: #ffc220;
+  background: #1c1e22;
+}
+
+.search-icon-svg {
+  color: #ffc220;
 }
 
 .category-chip {
   font-family: 'Oswald', var(--font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border: 2px solid #d6cfc0;
-  background: #ffffff;
-  color: var(--cope-blue-dark);
+  border: 2px solid #3f434a;
+  background: #23262b;
+  color: #f4f4f5;
+}
+
+.category-chip:hover {
+  border-color: #ffc220;
+  color: #ffc220;
 }
 
 .category-chip.active {
-  background: var(--cope-blue);
-  border-color: var(--cope-blue-dark);
-  color: #ffffff;
-  box-shadow: 0 3px 0 var(--cope-blue-dark);
+  background: #ffc220;
+  border-color: #ffc220;
+  color: #141619;
+  box-shadow: 0 3px 0 #d97706;
 }
 
 .diner-quality-strip {
@@ -2447,77 +2497,97 @@ body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: #14532d;
+  background: #d9232e;
   color: #ffffff;
-  border: 2px solid #0f3d21;
+  border: 2px solid #141619;
   border-radius: 12px;
   padding: 10px 16px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   font-family: 'Oswald', var(--font-sans);
-  font-size: 13.5px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
-  box-shadow: 0 3px 0 rgba(15, 61, 33, 0.25);
+  box-shadow: 0 4px 0 #141619;
 }
 
 .diner-quality-strip .diner-star {
-  color: #fbbf24;
-  font-size: 14px;
+  color: #ffc220;
+  font-size: 15px;
 }
 
 .promo-spotlight-card {
-  border: 2px solid var(--cope-blue);
-  box-shadow: 0 4px 0 rgba(0, 71, 187, 0.16);
+  border: 2.5px solid #141619;
+  box-shadow: 0 5px 0 #141619;
   background: #ffffff;
+}
+
+.promo-badge-pill {
+  background: #141619;
+  color: #ffc220;
 }
 
 .promo-spotlight-title {
   font-family: 'Oswald', var(--font-sans);
   text-transform: uppercase;
   letter-spacing: 0.02em;
+  color: #141619;
 }
 
 .promo-price-current {
   font-family: 'Oswald', var(--font-sans);
-  color: #dc2626;
+  color: #d9232e;
   font-weight: 700;
+}
+
+.btn-promo-action {
+  background: #ffc220;
+  color: #141619;
+  border: 2px solid #141619;
+  font-family: 'Oswald', var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.btn-promo-action:hover {
+  background: #ffd147;
 }
 
 .product-card {
   background: #ffffff;
-  border: 2px solid #e4decb;
+  border: 2px solid #141619;
   border-radius: 16px;
-  box-shadow: 0 4px 0 rgba(0, 45, 98, 0.08);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  box-shadow: 0 5px 0 #141619;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
 .product-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--cope-blue);
-  box-shadow: 0 6px 0 rgba(0, 71, 187, 0.18);
+  transform: translateY(-3px);
+  border-color: #d9232e;
+  box-shadow: 0 7px 0 #d9232e;
 }
 
 .card-title {
   font-family: 'Oswald', var(--font-sans);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.02em;
-  color: var(--cope-blue-dark);
+  color: #141619;
 }
 
 .card-badge {
-  background: #dc2626;
-  color: #ffffff;
-  border: 1.5px solid #ffffff;
+  background: #141619;
+  color: #ffc220;
+  border: 1.5px solid #ffc220;
   font-weight: 800;
   letter-spacing: 0.02em;
 }
 
 .card-footer {
-  border-top: 1.5px dashed #e2dccb;
+  border-top: 2px solid #f1efe9;
   padding-top: 10px;
   margin-top: auto;
 }
@@ -2526,12 +2596,35 @@ body {
   font-family: 'Oswald', var(--font-sans);
   font-size: 22px;
   font-weight: 700;
-  color: var(--cope-blue);
+  color: #141619;
+  background: #ffc220;
+  padding: 2px 10px;
+  border-radius: 8px;
+  border: 1.5px solid #141619;
+  display: inline-block;
   letter-spacing: 0.02em;
 }
 
 .site-footer {
-  border-top: 3px solid var(--cope-blue);
-  background: #ffffff;
+  border-top: 4px solid #ffc220;
+  background: #141619;
+  color: #f4f4f5;
+}
+
+.site-footer .footer-slogan,
+.site-footer .footer-copy p,
+.site-footer .footer-schedule {
+  color: #d4d4d8;
+}
+
+.site-footer .footer-link {
+  color: #ffc220;
+  border-color: #3f434a;
+  background: #23262b;
+}
+
+.site-footer .footer-link:hover {
+  background: #ffc220;
+  color: #141619;
 }
 
