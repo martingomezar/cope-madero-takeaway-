@@ -2383,3 +2383,155 @@ button:disabled,
   }
 }
 
+/* ==========================================================================
+   MODO CARTA DIGITAL — ESTÉTICA CLASSIC AMERICAN DINER (INSPIRADA EN IN-N-OUT)
+   ========================================================================== */
+body {
+  background-color: #faf7f0;
+  padding-bottom: 36px;
+}
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 3px solid var(--cope-blue);
+}
+
+.site-header .cope-packaging-stripes {
+  height: 24px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cope-blue) 0,
+    var(--cope-blue) 12px,
+    #ffffff 12px,
+    #ffffff 24px
+  );
+  border-bottom: 2px solid var(--cope-blue-dark);
+}
+
+.takeaway-notice-banner {
+  background: var(--cope-blue);
+  color: #ffffff;
+  border: 2px solid var(--cope-blue-dark);
+  border-radius: 9999px;
+  box-shadow: 0 3px 0 rgba(0, 45, 98, 0.22);
+}
+
+.takeaway-notice-banner .notice-text,
+.takeaway-notice-banner strong {
+  color: #ffffff;
+}
+
+.menu-nav-stage {
+  background: rgba(250, 247, 240, 0.94);
+  border-bottom: 2px solid #e2dccb;
+}
+
+.category-chip {
+  font-family: 'Oswald', var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 2px solid #d6cfc0;
+  background: #ffffff;
+  color: var(--cope-blue-dark);
+}
+
+.category-chip.active {
+  background: var(--cope-blue);
+  border-color: var(--cope-blue-dark);
+  color: #ffffff;
+  box-shadow: 0 3px 0 var(--cope-blue-dark);
+}
+
+.diner-quality-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #14532d;
+  color: #ffffff;
+  border: 2px solid #0f3d21;
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 20px;
+  font-family: 'Oswald', var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 3px 0 rgba(15, 61, 33, 0.25);
+}
+
+.diner-quality-strip .diner-star {
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.promo-spotlight-card {
+  border: 2px solid var(--cope-blue);
+  box-shadow: 0 4px 0 rgba(0, 71, 187, 0.16);
+  background: #ffffff;
+}
+
+.promo-spotlight-title {
+  font-family: 'Oswald', var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.promo-price-current {
+  font-family: 'Oswald', var(--font-sans);
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.product-card {
+  background: #ffffff;
+  border: 2px solid #e4decb;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 rgba(0, 45, 98, 0.08);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--cope-blue);
+  box-shadow: 0 6px 0 rgba(0, 71, 187, 0.18);
+}
+
+.card-title {
+  font-family: 'Oswald', var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--cope-blue-dark);
+}
+
+.card-badge {
+  background: #dc2626;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.card-footer {
+  border-top: 1.5px dashed #e2dccb;
+  padding-top: 10px;
+  margin-top: auto;
+}
+
+.price-value {
+  font-family: 'Oswald', var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--cope-blue);
+  letter-spacing: 0.02em;
+}
+
+.site-footer {
+  border-top: 3px solid var(--cope-blue);
+  background: #ffffff;
+}
+
