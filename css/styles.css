@@ -2399,7 +2399,7 @@ body {
 }
 
 .site-header .cope-packaging-stripes {
-  height: 20px;
+  height: 14px;
   background: repeating-linear-gradient(
     90deg,
     #0047bb 0,
@@ -2410,35 +2410,213 @@ body {
   border-bottom: 2px solid #002d62;
 }
 
+.header-utility-strip {
+  background: #002d62;
+  color: #ffffff;
+  padding: 7px 16px;
+}
+
+.header-utility-inner {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.utility-left,
+.utility-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .header-location-link {
-  background: #edf4fc;
-  color: #0047bb;
-  border: 1.5px solid #93d5f0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border: 1px solid rgba(147, 213, 240, 0.4);
+  font-size: 12px;
+  padding: 4px 10px;
 }
 
 .header-location-link:hover {
-  background: #0047bb;
+  background: #93d5f0;
+  color: #002d62;
+  border-color: #93d5f0;
+}
+
+.utility-rating {
+  font-size: 12px;
+  font-weight: 700;
+  color: #93d5f0;
+}
+
+.utility-rating .rating-val {
   color: #ffffff;
-  border-color: #0047bb;
+}
+
+.utility-ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #93d5f0;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  border: 1px solid rgba(147, 213, 240, 0.35);
+}
+
+.utility-ig-link:hover {
+  background: #93d5f0;
+  color: #002d62;
+}
+
+.flag-chip {
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .flag-chip.active {
-  background: #0047bb;
-  color: #ffffff;
-  border-color: #002d62;
-}
-
-.takeaway-notice-banner {
   background: #93d5f0;
   color: #002d62;
-  border: 2px solid #002d62;
-  border-radius: 12px;
-  box-shadow: 0 4px 0 #0047bb;
+  border-color: #93d5f0;
 }
 
-.takeaway-notice-banner .notice-text,
-.takeaway-notice-banner strong {
+.header-brand-stage {
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.header-brand-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-bag-logo-img {
+  height: 68px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+}
+
+.header-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.header-brand-kicker {
+  font-family: 'Oswald', var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0047bb;
+  background: #93d5f0;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  width: fit-content;
+}
+
+.header-brand-title {
+  font-family: 'Oswald', var(--font-sans);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
   color: #002d62;
+  margin: 2px 0 0;
+}
+
+.header-brand-slogan {
+  font-size: 13px;
+  font-weight: 700;
+  color: #475569;
+  margin: 0;
+}
+
+.header-brand-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0fdf4;
+  border: 1.5px solid #86efac;
+  color: #166534;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 9999px;
+}
+
+.header-status-pill.closed {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+.header-wa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #16a34a;
+  color: #ffffff;
+  border: 2px solid #14532d;
+  border-radius: 9999px;
+  padding: 7px 16px;
+  font-family: 'Oswald', var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #14532d;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.header-wa-cta:hover {
+  background: #15803d;
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .header-brand-stage {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .brand-bag-logo-img {
+    height: 56px;
+  }
+  .header-brand-title {
+    font-size: 24px;
+  }
+  .header-brand-right {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 
 .menu-nav-stage {
