@@ -36,63 +36,67 @@
        ======================================================================= -->
   <header class="site-header">
     <div class="cope-packaging-stripes" aria-hidden="true"></div>
-    <div class="header-container">
-      <!-- Barra superior minimalista: ubicación (enlace directo a Google Maps) y selector de idioma -->
-      <div class="header-top-bar">
-        <a id="storeAddressLink" class="header-location-link" href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero+Cerveza+y+Hamburguesas/@-34.6049331,-58.3656348,200m/data=!3m1!1e3!4m14!1m7!3m6!1s0x95a3352e601809d3:0x8fcad99007320922!2sMacacha+G%C3%BCemes+260,+C1107+Cdad.+Aut%C3%B3noma+de+Buenos+Aires!3b1!8m2!3d-34.6049993!4d-58.364602!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky?entry=ttu" target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps">
-          <span class="location-pin" aria-hidden="true">📍</span>
-          <span id="storeAddress">Puerto Madero · Dique 4</span>
-        </a>
-        <span id="i18nHeaderBadge" class="sr-only">Take Away & Delivery</span>
-        <div class="header-flags-bar" id="headerFlagsBar" aria-label="Seleccionar idioma">
-          <button type="button" class="flag-chip active" data-lang="es" title="Español">
-            <span class="flag-emoji">🇦🇷</span>
-            <span class="flag-label">ES</span>
-          </button>
-          <button type="button" class="flag-chip" data-lang="en" title="English">
-            <span class="flag-emoji">🇺🇸</span>
-            <span class="flag-label">EN</span>
-          </button>
-          <button type="button" class="flag-chip" data-lang="pt" title="Português">
-            <span class="flag-emoji">🇧🇷</span>
-            <span class="flag-label">PT</span>
-          </button>
+
+    <!-- Banda superior utilitaria (Cope Navy) -->
+    <div class="header-utility-strip">
+      <div class="header-utility-inner">
+        <div class="utility-left">
+          <a id="storeAddressLink" class="header-location-link" href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero+Cerveza+y+Hamburguesas/@-34.6049331,-58.3656348,200m/data=!3m1!1e3!4m14!1m7!3m6!1s0x95a3352e601809d3:0x8fcad99007320922!2sMacacha+G%C3%BCemes+260,+C1107+Cdad.+Aut%C3%B3noma+de+Buenos+Aires!3b1!8m2!3d-34.6049993!4d-58.364602!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky?entry=ttu" target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps">
+            <span class="location-pin" aria-hidden="true">📍</span>
+            <span id="storeAddress">Macacha Güemes 260 · Puerto Madero</span>
+          </a>
+          <span class="utility-rating">⭐ <strong class="rating-val">4.8</strong></span>
+        </div>
+
+        <div class="utility-right">
+          <a id="storeInstagramLink" class="utility-ig-link" href="https://www.instagram.com/cope_burgers/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @cope_burgers" title="Instagram @cope_burgers">
+            <svg class="ig-svg-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@cope_burgers</span>
+          </a>
+          <div class="header-flags-bar" id="headerFlagsBar" aria-label="Seleccionar idioma">
+            <button type="button" class="flag-chip active" data-lang="es" title="Español">
+              <span class="flag-emoji">🇦🇷</span>
+              <span class="flag-label">ES</span>
+            </button>
+            <button type="button" class="flag-chip" data-lang="en" title="English">
+              <span class="flag-emoji">🇺🇸</span>
+              <span class="flag-label">EN</span>
+            </button>
+            <button type="button" class="flag-chip" data-lang="pt" title="Português">
+              <span class="flag-emoji">🇧🇷</span>
+              <span class="flag-label">PT</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Banda principal de marca (Horizontal en desktop, compacta en móvil) -->
+    <div class="header-brand-stage">
+      <div class="header-brand-left">
+        <img src="./img/cope-brand-digital.png" alt="Cope Burgers · Estilo Americano" class="brand-bag-logo-img" />
+        <div class="header-brand-copy">
+          <div class="header-brand-kicker" id="i18nHeaderBadge">CARTA DIGITAL · PUERTO MADERO</div>
+          <h1 id="storeTitle" class="header-brand-title">COPE BURGERS</h1>
+          <p id="i18nHeaderSlogan" class="header-brand-slogan">El Auténtico Estilo Americano</p>
         </div>
       </div>
 
-      <!-- Centro Hero: El Imagotipo Digital de la Bolsa (Espacioso y Protagonista) -->
-      <div class="brand-hero-center">
-        <img src="./img/cope-brand-digital.png" alt="Cope Burgers · Estilo Americano" class="brand-bag-logo-img" />
-        <h1 id="storeTitle" class="sr-only">Cope Burgers · Puerto Madero</h1>
-        <p id="i18nHeaderSlogan" class="sr-only">El Auténtico Estilo Americano</p>
-      </div>
-
-      <!-- Barra de accesos directos unificada (Cápsula Swiss Minimalist) -->
-      <div class="header-meta-row" role="region" aria-label="Información del local">
-        <div id="storeStatusBadge" class="status-badge open">
+      <div class="header-brand-right">
+        <div id="storeStatusBadge" class="status-badge open header-status-pill">
           <span class="status-dot"></span>
           <span id="storeStatusText">Abierto · 11:00 a 23:30 hs</span>
         </div>
-        <span class="meta-separator" aria-hidden="true"></span>
-        <div class="rating-pill">
-          <span>⭐</span>
-          <span class="rating-val">4.8</span>
-        </div>
-        <span class="meta-separator" aria-hidden="true"></span>
-        <a id="storeInstagramLink" class="meta-badge-ig" href="https://www.instagram.com/cope_burgers/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @cope_burgers" title="Instagram @cope_burgers">
-          <svg class="ig-svg-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-          </svg>
+        <a href="https://wa.me/5491173558077?text=%C2%A1Hola%20Cope%20Burgers%20Puerto%20Madero!%20Les%20quer%C3%ADa%20hacer%20una%20consulta%3A" target="_blank" rel="noopener noreferrer" class="header-wa-cta">
+          <span>💬</span>
+          <span>WhatsApp</span>
         </a>
-        <span id="storeHoursText" class="sr-only">Todos los días 12:00 a 23:00 hs</span>
-      </div>
-
-      <!-- Aviso Carta Digital -->
-      <div class="takeaway-notice-banner" role="status" aria-live="polite">
-        <span class="notice-icon">🍔</span>
-        <span id="takeawayNoticeText" class="notice-text">Carta Digital · <strong>Te esperamos en Macacha Güemes 260 o escribinos por WhatsApp.</strong></span>
+        <span id="storeHoursText" class="sr-only">Todos los días 11:00 a 23:30 hs</span>
+        <span id="takeawayNoticeText" class="sr-only">Carta Digital</span>
       </div>
     </div>
   </header>
