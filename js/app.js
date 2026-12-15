@@ -466,12 +466,15 @@
 
       const isCustomizable = origProd.hasVariants || origProd.hasDrinkSelection || origProd.canAddExtraMeat || origProd.hasVeggieOption || origProd.canAddExtraCheddar || origProd.canAddExtraBacon;
       const promoOpen = !origProd.isPromo || isPromoAvailableNow(origProd);
-      const btnDisabled = !CFG.ENABLE_ORDERING || !promoOpen;
+      const btnDisabled = !promoOpen;
       const btnLabel = !promoOpen && origProd.promoSchedule
         ? `⏰ Solo ${origProd.promoSchedule.startHour} a ${origProd.promoSchedule.endHour} hs`
         : (isCustomizable
           ? (window.COPE_I18N ? window.COPE_I18N.t('btn_customize') : 'Personalizar')
           : (window.COPE_I18N ? `+ ${window.COPE_I18N.t('btn_add')}` : '+ Agregar'));
+      const actionBtnHtml = CFG.ENABLE_ORDERING
+        ? `<button type="button" class="btn btn-sm btn-primary btn-add" ${btnDisabled ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''} data-quick-id="${prod.id}">${btnLabel}</button>`
+        : '';
 
       return `
         <article class="product-card ${origProd.isPromo ? 'is-promo-card' : ''}" data-product-id="${origProd.id}">
@@ -487,9 +490,7 @@
             <p class="card-desc">${prod.description}</p>
             <div class="card-footer">
               <div class="card-price">${priceHtml}</div>
-              <button type="button" class="btn btn-sm btn-primary btn-add" ${btnDisabled ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''} data-quick-id="${prod.id}">
-                ${btnLabel}
-              </button>
+              ${actionBtnHtml}
             </div>
           </div>
         </article>
@@ -503,9 +504,8 @@
       if (!prod) return;
 
       card.addEventListener('click', (e) => {
-        if (!CFG.ENABLE_ORDERING && e.target.closest('.btn-add')) {
-          e.stopPropagation();
-          showToast(window.COPE_I18N ? window.COPE_I18N.t('coming_soon_order') : 'Próximamente podrás pedir aquí');
+        if (!CFG.ENABLE_ORDERING) {
+          openProductModal(prod);
           return;
         }
         if (prod.isPromo && !isPromoAvailableNow(prod)) {
@@ -659,16 +659,10 @@
     updateModalQtyDisplay();
 
     if (!CFG.ENABLE_ORDERING) {
-      if (els.btnModalAddCart) {
-        els.btnModalAddCart.disabled = true;
-        els.btnModalAddCart.style.opacity = '0.6';
-        els.btnModalAddCart.style.cursor = 'not-allowed';
-      }
-      if (els.btnModalAddCartLabel) {
-        els.btnModalAddCartLabel.textContent = window.COPE_I18N ? window.COPE_I18N.t('coming_soon_order') : 'Próximamente podrás pedir aquí';
-      }
-      if (els.modalAddCartPrice) {
-        els.modalAddCartPrice.style.display = 'none';
+      const modalFooter = els.btnModalAddCart ? els.btnModalAddCart.closest('.modal-footer-actions') : null;
+      if (modalFooter) modalFooter.classList.add('hidden');
+      if (els.modalNotesInput && els.modalNotesInput.closest('.form-group')) {
+        els.modalNotesInput.closest('.form-group').classList.add('hidden');
       }
     } else if (origProd.isPromo && !isPromoAvailableNow(origProd)) {
       if (els.btnModalAddCart) {
@@ -750,12 +744,9 @@
 
     // Actualizar barra inferior flotante
     if (!CFG.ENABLE_ORDERING) {
-      els.bottomCartBar.classList.remove('hidden');
-      if (els.bottomCartLabel) {
-        els.bottomCartLabel.textContent = window.COPE_I18N ? window.COPE_I18N.t('coming_soon_order') : 'Próximamente podrás pedir aquí';
-      }
-      if (els.bottomCartCount) els.bottomCartCount.style.display = 'none';
-      if (els.bottomCartTotal) els.bottomCartTotal.style.display = 'none';
+      els.bottomCartBar.classList.add('hidden');
+      closeCartDrawer();
+      closeCheckoutModal();
     } else if (count > 0) {
       if (els.bottomCartCount) els.bottomCartCount.style.display = '';
       if (els.bottomCartTotal) els.bottomCartTotal.style.display = '';

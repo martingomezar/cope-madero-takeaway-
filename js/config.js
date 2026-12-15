@@ -9,8 +9,8 @@ window.COPE_CONFIG = {
   SLOGAN: 'El Auténtico Estilo Americano',
   ADDRESS: 'Macacha Güemes 260',
   CITY: 'Puerto Madero, CABA',
-  // Control de pedidos online (true = habilitado, false = solo carta digital / próximamente)
-  ENABLE_ORDERING: true,
+  // Control de pedidos online (true = habilitado, false = solo carta digital)
+  ENABLE_ORDERING: false,
   // Control de modalidad Delivery (true = Take Away + Delivery, false = solo Take Away)
   ENABLE_DELIVERY: false,
 

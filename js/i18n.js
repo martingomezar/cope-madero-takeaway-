@@ -9,10 +9,10 @@ window.COPE_I18N = (function () {
   const TRANSLATIONS = {
     es: {
       // Header y Metas
-      badge_takeaway: 'Take Away · ¡Pronto Delivery!',
-      takeaway_notice_html: 'Podés pedir para retirar en nuestro local. <strong>¡Pronto sumaremos delivery!</strong>',
+      badge_takeaway: 'Carta Digital',
+      takeaway_notice_html: 'Carta Digital · <strong>Te esperamos en Macacha Güemes 260 o escribinos por WhatsApp.</strong>',
       slogan: 'El Auténtico Estilo Americano',
-      status_open: 'Abierto · Retiro en 15 min',
+      status_open: 'Abierto · 11:00 a 23:30 hs',
       status_closed: 'Cerrado ahora',
       schedule_label: 'Lunes a Domingos de 12:00 a 23:00 hs',
       
@@ -32,14 +32,14 @@ window.COPE_I18N = (function () {
       cat_bebidas: 'Bebidas',
 
       // Spotlight Promos
-      promo_btn_action: 'Pedir Promo ➔',
+      promo_btn_action: 'Ver Promo',
       promo_lunch_badge: '⚡ PROMO ALMUERZO · LU A VI 12 A 18 HS',
       promo_lunch_title: 'Cheeseburger + Papas Fritas',
-      promo_lunch_desc: 'Burger simple 110g con cheddar americano + Papas Fritas Cope. <strong>Exclusivo para consumo en el local o Take Away.</strong>',
+      promo_lunch_desc: 'Burger simple 110g con cheddar americano + Papas Fritas Cope. <strong>Válido Lunes a Viernes de 12 a 18 hs en el local.</strong>',
       promo_lunch_pill: '🍔 Burger + Papas',
       promo_after_badge: '🍻 AFTER OFFICE · LU A VI 18 A 20 HS',
       promo_after_title: '2 Cervezas + Papas Fritas',
-      promo_after_desc: '2 Cervezas Quilmes heladas + Papas Fritas Cope para compartir. <strong>Exclusivo para consumo en el local o Take Away.</strong>',
+      promo_after_desc: '2 Cervezas Quilmes heladas + Papas Fritas Cope para compartir. <strong>Válido Lunes a Viernes de 18 a 20 hs en el local.</strong>',
       promo_after_pill: '🍻 2 Cervezas + Papas',
 
       // Tarjetas de Producto
@@ -47,7 +47,7 @@ window.COPE_I18N = (function () {
       btn_add: 'Agregar',
       coming_soon_order: 'Próximamente podrás pedir aquí',
       wa_order_btn: 'WhatsApp',
-      wa_order_msg: '¡Hola Cope Burgers Puerto Madero! Quiero hacer un pedido:',
+      wa_order_msg: '¡Hola Cope Burgers Puerto Madero! Les quería hacer una consulta:',
       veggie_badge: 'Opción NotBurger Veggie 🌱',
 
       // Modal de Producto
@@ -128,10 +128,10 @@ window.COPE_I18N = (function () {
 
     en: {
       // Header & Meta
-      badge_takeaway: 'Take Away · Delivery Soon!',
-      takeaway_notice_html: 'You can order for pick-up at our store. <strong>Delivery coming soon!</strong>',
+      badge_takeaway: 'Digital Menu',
+      takeaway_notice_html: 'Digital Menu · <strong>Visit us at Macacha Güemes 260 or message us on WhatsApp.</strong>',
       slogan: 'The Authentic American Style',
-      status_open: 'Open · Ready in 15 min',
+      status_open: 'Open · 11:00 to 23:30',
       status_closed: 'Closed now',
       schedule_label: 'Monday to Sunday from 12:00 PM to 11:00 PM',
 
@@ -151,14 +151,14 @@ window.COPE_I18N = (function () {
       cat_bebidas: 'Drinks',
 
       // Spotlight Promos
-      promo_btn_action: 'Order Deal ➔',
+      promo_btn_action: 'View Deal',
       promo_lunch_badge: '⚡ LUNCH DEAL · MON TO FRI 12 TO 6 PM',
       promo_lunch_title: 'Cheeseburger + French Fries',
-      promo_lunch_desc: 'Single 110g burger with melted American cheddar + crispy Cope Fries. <strong>Dine-in or Take Away only.</strong>',
+      promo_lunch_desc: 'Single 110g burger with melted American cheddar + crispy Cope Fries. <strong>Valid Mon to Fri 12 to 6 PM in store.</strong>',
       promo_lunch_pill: '🍔 Burger + Fries',
       promo_after_badge: '🍻 AFTER OFFICE · MON TO FRI 6 TO 8 PM',
       promo_after_title: '2 Beers + French Fries',
-      promo_after_desc: '2 Chilled Quilmes beers + crispy Cope Fries to share. <strong>Dine-in or Take Away only.</strong>',
+      promo_after_desc: '2 Chilled Quilmes beers + crispy Cope Fries to share. <strong>Valid Mon to Fri 6 to 8 PM in store.</strong>',
       promo_after_pill: '🍻 2 Beers + Fries',
 
       // Product Cards
@@ -166,7 +166,7 @@ window.COPE_I18N = (function () {
       btn_add: 'Add',
       coming_soon_order: 'Online ordering coming soon here',
       wa_order_btn: 'WhatsApp',
-      wa_order_msg: 'Hello Cope Burgers Puerto Madero! I would like to place an order:',
+      wa_order_msg: 'Hello Cope Burgers Puerto Madero! I have a question:',
       veggie_badge: 'NotBurger Veggie Option 🌱',
 
       // Product Modal
@@ -247,10 +247,10 @@ window.COPE_I18N = (function () {
 
     pt: {
       // Header & Meta
-      badge_takeaway: 'Take Away · Em Breve Delivery!',
-      takeaway_notice_html: 'Você pode pedir para retirar no local. <strong>Em breve delivery!</strong>',
+      badge_takeaway: 'Cardápio Digital',
+      takeaway_notice_html: 'Cardápio Digital · <strong>Esperamos você na Macacha Güemes 260 ou fale pelo WhatsApp.</strong>',
       slogan: 'O Autêntico Estilo Americano',
-      status_open: 'Aberto · Pronto em 15 min',
+      status_open: 'Aberto · 11:00 às 23:30',
       status_closed: 'Fechado agora',
       schedule_label: 'Segunda a Domingo das 12:00 às 23:00 hs',
 
@@ -270,14 +270,14 @@ window.COPE_I18N = (function () {
       cat_bebidas: 'Bebidas',
 
       // Spotlight Promos
-      promo_btn_action: 'Pedir Promo ➔',
+      promo_btn_action: 'Ver Promo',
       promo_lunch_badge: '⚡ PROMO ALMOÇO · SEG A SEX 12 ÀS 18 HS',
       promo_lunch_title: 'Cheeseburger + Batatas Fritas',
-      promo_lunch_desc: 'Hambúrguer simples 110g com cheddar americano + Batatas Fritas Cope. <strong>Exclusivo para consumo no local ou Take Away.</strong>',
+      promo_lunch_desc: 'Hambúrguer simples 110g com cheddar americano + Batatas Fritas Cope. <strong>Válido Seg a Sex das 12h às 18h na loja.</strong>',
       promo_lunch_pill: '🍔 Burger + Batatas',
       promo_after_badge: '🍻 AFTER OFFICE · SEG A SEX 18 ÀS 20 HS',
       promo_after_title: '2 Cervejas + Batatas Fritas',
-      promo_after_desc: '2 Cervejas Quilmes geladas + Batatas Fritas Cope para compartilhar. <strong>Exclusivo para consumo no local ou Take Away.</strong>',
+      promo_after_desc: '2 Cervejas Quilmes geladas + Batatas Fritas Cope para compartilhar. <strong>Válido Seg a Sex das 18h às 20h na loja.</strong>',
       promo_after_pill: '🍻 2 Cervejas + Batatas',
 
       // Product Cards
@@ -285,7 +285,7 @@ window.COPE_I18N = (function () {
       btn_add: 'Adicionar',
       coming_soon_order: 'Em breve você poderá pedir aqui',
       wa_order_btn: 'WhatsApp',
-      wa_order_msg: 'Olá Cope Burgers Puerto Madero! Gostaria de fazer um pedido:',
+      wa_order_msg: 'Olá Cope Burgers Puerto Madero! Gostaria de tirar uma dúvida:',
       veggie_badge: 'Opção NotBurger Veggie 🌱',
 
       // Product Modal
