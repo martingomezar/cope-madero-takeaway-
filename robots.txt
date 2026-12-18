@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /caja
+Disallow: /caja.html
+Disallow: /contabilidad
+Disallow: /contabilidad.html
+
+Sitemap: https://cope-madero-takeaway.vercel.app/sitemap.xml

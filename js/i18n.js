@@ -12,9 +12,9 @@ window.COPE_I18N = (function () {
       badge_takeaway: 'Carta Digital',
       takeaway_notice_html: 'Carta Digital · <strong>Te esperamos en Macacha Güemes 260 o escribinos por WhatsApp.</strong>',
       slogan: 'El Auténtico Estilo Americano',
-      status_open: 'Abierto · 11:00 a 23:30 hs',
+      status_open: 'Abierto · 12:00 a 23:30 hs',
       status_closed: 'Cerrado ahora',
-      schedule_label: 'Lunes a Domingos de 12:00 a 23:00 hs',
+      schedule_label: 'Lunes a Domingos de 12:00 a 23:30 hs',
       
       // Búsqueda y Navegación
       search_placeholder: 'Buscar en el menú...',
@@ -123,7 +123,28 @@ window.COPE_I18N = (function () {
       zone_retiro: 'Retiro / Recoleta',
       zone_constitucion: 'Constitución / Barracas',
       zone_palermo: 'Palermo / Almagro / Caballito',
-      zone_otro: 'Otro barrio en CABA'
+      zone_otro: 'Otro barrio en CABA',
+
+      // Preguntas Frecuentes (FAQ)
+      faq_kicker: 'INFO ÚTIL · DIQUE 4',
+      faq_title: 'Preguntas Frecuentes',
+      faq_subtitle: 'Todo lo que necesitás saber sobre Cope Burgers Puerto Madero.',
+      faq_cta_maps: '📍 Cómo llegar (Google Maps)',
+      faq_cta_wa: '💬 Consultar por WhatsApp',
+      faq_q1: '¿Tienen mesas para sentarse o es solo take away?',
+      faq_a1: 'Trabajamos en formato ágil de mostrador con mesas al aire libre en terraza frente al Dique 4 (sin reservas ni servicio a la mesa). También podés pedir para llevar (take away) o con envío a domicilio por PedidosYa.',
+      faq_q2: '¿Dónde queda Cope Burgers Puerto Madero y cuáles son los horarios?',
+      faq_a2: 'Estamos en Macacha Güemes 260 (esquina Pierina Dealessi), Dique 4, Puerto Madero, CABA. Abrimos todos los días (lunes a domingos) de 12:00 a 23:30 hs, tanto para almuerzo como para cena.',
+      faq_q3: '¿Cómo hago un pedido para retirar o con delivery?',
+      faq_a3: 'Podés consultar toda la carta digital acá, acercarte directo al mostrador en Macacha Güemes 260 para retiro rápido (take away), escribirnos por WhatsApp al 11 7355-8077 o pedir con envío a domicilio a través de PedidosYa.',
+      faq_q4: '¿Qué medios de pago aceptan?',
+      faq_a4: 'Aceptamos tarjetas de crédito y débito, pagos sin contacto (NFC), Mercado Pago, transferencia bancaria y efectivo en el local.',
+      faq_q5: '¿Tienen promos de almuerzo o Happy Hour de cerveza?',
+      faq_a5: 'Sí. De lunes a viernes de 12:00 a 18:00 hs tenemos Promo Almuerzo (Cheeseburger + Papas Fritas a $10.900) y de lunes a viernes de 18:00 a 20:00 hs Promo After Office (2 Cervezas Quilmes + Papas Fritas a $10.000), válidas en el local o para take away.',
+      faq_q6: '¿Tienen opciones vegetarianas o veganas?',
+      faq_a6: 'Sí. Podés pedir cualquier hamburguesa de la carta en opción 100% plant-based reemplazando la carne por medallón NotBurger (NotCo) y pan vegano artesanal sin costo adicional.',
+      faq_q7: '¿Se puede ir con mascotas (pet friendly)?',
+      faq_a7: 'Sí, somos pet friendly. Podés acercarte con tu perro a nuestro espacio al aire libre en Macacha Güemes 260 sin ningún problema.'
     },
 
     en: {
@@ -131,9 +152,9 @@ window.COPE_I18N = (function () {
       badge_takeaway: 'Digital Menu',
       takeaway_notice_html: 'Digital Menu · <strong>Visit us at Macacha Güemes 260 or message us on WhatsApp.</strong>',
       slogan: 'The Authentic American Style',
-      status_open: 'Open · 11:00 to 23:30',
+      status_open: 'Open · 12:00 to 23:30',
       status_closed: 'Closed now',
-      schedule_label: 'Monday to Sunday from 12:00 PM to 11:00 PM',
+      schedule_label: 'Monday to Sunday from 12:00 PM to 11:30 PM',
 
       // Search & Nav
       search_placeholder: 'Search the menu...',
@@ -242,7 +263,28 @@ window.COPE_I18N = (function () {
       zone_retiro: 'Retiro / Recoleta',
       zone_constitucion: 'Constitución / Barracas',
       zone_palermo: 'Palermo / Almagro / Caballito',
-      zone_otro: 'Other CABA neighborhood'
+      zone_otro: 'Other CABA neighborhood',
+
+      // FAQ
+      faq_kicker: 'USEFUL INFO · DIQUE 4',
+      faq_title: 'Frequently Asked Questions',
+      faq_subtitle: 'Everything you need to know about Cope Burgers Puerto Madero.',
+      faq_cta_maps: '📍 Get Directions (Google Maps)',
+      faq_cta_wa: '💬 Ask on WhatsApp',
+      faq_q1: 'Do you have seating or is it takeaway only?',
+      faq_a1: 'We operate with a fast counter-service format and outdoor waterfront terrace seating at Dique 4 (no reservations or table service). You can also order for takeaway or delivery via PedidosYa.',
+      faq_q2: 'Where is Cope Burgers Puerto Madero located and what are your hours?',
+      faq_a2: 'We are located at Macacha Güemes 260 (corner of Pierina Dealessi), Dique 4, Puerto Madero, Buenos Aires. We are open daily (Monday to Sunday) from 12:00 PM to 11:30 PM for lunch and dinner.',
+      faq_q3: 'How can I order for pickup or delivery?',
+      faq_a3: 'You can browse our full digital menu here, come straight to our counter at Macacha Güemes 260 for quick takeaway pickup, message us on WhatsApp at +54 9 11 7355-8077, or order delivery via PedidosYa.',
+      faq_q4: 'What payment methods do you accept?',
+      faq_a4: 'We accept credit and debit cards, contactless payments (NFC), Mercado Pago, bank transfers, and cash in store.',
+      faq_q5: 'Do you have lunch deals or beer Happy Hour?',
+      faq_a5: 'Yes! Monday to Friday from 12:00 PM to 6:00 PM we offer our Lunch Deal (Cheeseburger + Fries for $10,900), and Monday to Friday from 6:00 PM to 8:00 PM our After Office deal (2 Quilmes Beers + Fries for $10,000), valid in store or for takeaway.',
+      faq_q6: 'Do you have vegetarian or vegan options?',
+      faq_a6: 'Yes! Any burger on our menu can be ordered 100% plant-based by swapping the beef patty for a NotBurger (NotCo) patty and a vegan artisan bun at no extra charge.',
+      faq_q7: 'Are pets allowed (pet friendly)?',
+      faq_a7: 'Yes, we are pet friendly! You are welcome to visit our outdoor area at Macacha Güemes 260 with your dog.'
     },
 
     pt: {
@@ -250,9 +292,9 @@ window.COPE_I18N = (function () {
       badge_takeaway: 'Cardápio Digital',
       takeaway_notice_html: 'Cardápio Digital · <strong>Esperamos você na Macacha Güemes 260 ou fale pelo WhatsApp.</strong>',
       slogan: 'O Autêntico Estilo Americano',
-      status_open: 'Aberto · 11:00 às 23:30',
+      status_open: 'Aberto · 12:00 às 23:30',
       status_closed: 'Fechado agora',
-      schedule_label: 'Segunda a Domingo das 12:00 às 23:00 hs',
+      schedule_label: 'Segunda a Domingo das 12:00 às 23:30 hs',
 
       // Search & Nav
       search_placeholder: 'Buscar no cardápio...',
@@ -361,7 +403,28 @@ window.COPE_I18N = (function () {
       zone_retiro: 'Retiro / Recoleta',
       zone_constitucion: 'Constitución / Barracas',
       zone_palermo: 'Palermo / Almagro / Caballito',
-      zone_otro: 'Outro bairro em CABA'
+      zone_otro: 'Outro bairro em CABA',
+
+      // FAQ
+      faq_kicker: 'INFO ÚTIL · DIQUE 4',
+      faq_title: 'Perguntas Frequentes',
+      faq_subtitle: 'Tudo o que você precisa saber sobre o Cope Burgers Puerto Madero.',
+      faq_cta_maps: '📍 Como chegar (Google Maps)',
+      faq_cta_wa: '💬 Falar no WhatsApp',
+      faq_q1: 'Vocês têm mesas para sentar ou é só retirada?',
+      faq_a1: 'Trabalhamos em formato ágil de balcão com mesas ao ar livre em nosso terraço em frente ao Dique 4 (sem reservas nem serviço de garçom). Você também pode pedir para viagem (take away) ou com entrega pelo PedidosYa.',
+      faq_q2: 'Onde fica o Cope Burgers Puerto Madero e qual é o horário?',
+      faq_a2: 'Estamos na Macacha Güemes 260 (esquina com Pierina Dealessi), Dique 4, Puerto Madero, Buenos Aires. Abrimos todos os dias (segunda a domingo) das 12:00 às 23:30, para almoço e jantar.',
+      faq_q3: 'Como faço um pedido para retirada ou delivery?',
+      faq_a3: 'Você pode conferir todo o cardápio digital aqui, ir direto ao balcão na Macacha Güemes 260 para retirada rápida (take away), falar conosco pelo WhatsApp (+54 9 11 7355-8077) ou pedir entrega pelo PedidosYa.',
+      faq_q4: 'Quais formas de pagamento vocês aceitam?',
+      faq_a4: 'Aceitamos cartões de crédito e débito, pagamentos por aproximação (NFC), Mercado Pago, transferência e dinheiro no local.',
+      faq_q5: 'Vocês têm promoções de almoço ou Happy Hour de cerveja?',
+      faq_a5: 'Sim! De segunda a sexta, das 12:00 às 18:00, temos a Promo Almoço (Cheeseburger + Batatas Fritas por $10.900) e de segunda a sexta, das 18:00 às 20:00, o After Office (2 Cervejas Quilmes + Batatas Fritas por $10.000), válidos no local ou para retirada.',
+      faq_q6: 'Vocês têm opções vegetarianas ou veganas?',
+      faq_a6: 'Sim! Você pode pedir qualquer hambúrguer do cardápio na opção 100% plant-based, substituindo a carne por hambúrguer NotBurger (NotCo) e pão vegano artesanal sem custo adicional.',
+      faq_q7: 'É permitido ir com pets (pet friendly)?',
+      faq_a7: 'Sim, somos pet friendly! Você pode vir com o seu cachorro ao nosso espaço ao ar livre na Macacha Güemes 260 sem nenhum problema.'
     }
   };
 

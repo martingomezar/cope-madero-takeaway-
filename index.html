@@ -7,13 +7,16 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Cope Burgers Puerto Madero — Carta Digital</title>
-  <meta name="description" content="Consultá la carta completa de Cope Burgers Puerto Madero: burgers, papas fritas, nuggets, cervezas y bebidas." />
+  <title>Cope Burgers Puerto Madero — Hamburguesas, Papas y Cerveza en Dique 4</title>
+  <meta name="description" content="Carta digital de Cope Burgers Puerto Madero (Macacha Güemes 260, Dique 4): hamburguesas estilo americano, papas fritas, nuggets tempura, cerveza fría y opciones 100% veganas NotBurger. Todos los días de 12:00 a 23:30 hs." />
+  <link rel="canonical" href="https://cope-madero-takeaway.vercel.app/" />
 
   <!-- OpenGraph -->
-  <meta property="og:title" content="Cope Burgers Puerto Madero — Carta Digital" />
-  <meta property="og:description" content="El auténtico estilo americano en Puerto Madero. Consultá nuestra carta y escribinos por WhatsApp." />
-  <meta property="og:image" content="./img/logo.jpg" />
+  <meta property="og:title" content="Cope Burgers Puerto Madero — Hamburguesas y Cerveza en Dique 4" />
+  <meta property="og:description" content="Hamburguesas estilo americano en pan de papa/brioche, papas, nuggets tempura, cerveza fría y opciones 100% veganas NotBurger en Macacha Güemes 260, Puerto Madero." />
+  <meta property="og:url" content="https://cope-madero-takeaway.vercel.app/" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:image" content="https://cope-madero-takeaway.vercel.app/img/logo.jpg" />
   <meta property="og:type" content="website" />
 
   <!-- Manifest e Íconos -->
@@ -28,6 +31,154 @@
 
   <!-- Estilos -->
   <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Datos Estructurados (Schema.org Restaurant + FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Restaurant",
+        "@id": "https://cope-madero-takeaway.vercel.app/#restaurant",
+        "name": "Cope Burgers Puerto Madero",
+        "alternateName": "Cope Burgers",
+        "description": "Cope Burgers Puerto Madero prepara hamburguesas estilo americano en pan de papa y brioche, papas fritas crocantes, nuggets tempura, cerveza fría y opciones 100% veganas NotBurger en Macacha Güemes 260, Dique 4, Puerto Madero.",
+        "url": "https://cope-madero-takeaway.vercel.app/",
+        "hasMenu": "https://cope-madero-takeaway.vercel.app/",
+        "image": [
+          "https://cope-madero-takeaway.vercel.app/img/cope-brand-digital.png",
+          "https://cope-madero-takeaway.vercel.app/img/logo.jpg",
+          "https://cope-madero-takeaway.vercel.app/img/promo-cheeseburger-papas.jpeg"
+        ],
+        "telephone": "+54-11-7355-8077",
+        "priceRange": "$$",
+        "currenciesAccepted": "ARS",
+        "paymentAccepted": "Efectivo, Tarjeta de Crédito, Tarjeta de Débito, Mercado Pago, NFC, Transferencia",
+        "servesCuisine": [
+          "Hamburguesas",
+          "Americana",
+          "Comida rápida",
+          "Opciones veganas",
+          "Cerveza"
+        ],
+        "acceptsReservations": false,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Macacha Güemes 260",
+          "addressLocality": "Puerto Madero, Ciudad Autónoma de Buenos Aires",
+          "addressRegion": "CABA",
+          "postalCode": "C1107ABC",
+          "addressCountry": "AR"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -34.6049118,
+          "longitude": -58.3647468
+        },
+        "hasMap": "https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky",
+        "sameAs": [
+          "https://www.instagram.com/cope_burgers/",
+          "https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "12:00",
+            "closes": "23:30"
+          }
+        ],
+        "amenityFeature": [
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Asientos al aire libre",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Pet friendly",
+            "value": true
+          },
+          {
+            "@type": "LocationFeatureSpecification",
+            "name": "Opciones 100% veganas (NotBurger)",
+            "value": true
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://cope-madero-takeaway.vercel.app/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Tienen mesas para sentarse o es solo take away?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trabajamos en formato ágil de mostrador con mesas al aire libre en terraza frente al Dique 4 (sin reservas ni servicio a la mesa). También podés pedir para llevar (take away) o con envío a domicilio por PedidosYa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde queda Cope Burgers Puerto Madero y cuáles son los horarios?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Estamos en Macacha Güemes 260 (esquina Pierina Dealessi), Dique 4, Puerto Madero, CABA. Abrimos todos los días (lunes a domingos) de 12:00 a 23:30 hs, tanto para almuerzo como para cena."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo hago un pedido para retirar o con delivery?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Podés consultar toda la carta digital acá, acercarte directo al mostrador en Macacha Güemes 260 para retiro rápido (take away), escribirnos por WhatsApp al 11 7355-8077 o pedir con envío a domicilio a través de PedidosYa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué medios de pago aceptan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Aceptamos tarjetas de crédito y débito, pagos sin contacto (NFC), Mercado Pago, transferencia bancaria y efectivo en el local."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tienen promos de almuerzo o Happy Hour de cerveza?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. De lunes a viernes de 12:00 a 18:00 hs tenemos Promo Almuerzo (Cheeseburger + Papas Fritas a $10.900) y de lunes a viernes de 18:00 a 20:00 hs Promo After Office (2 Cervezas Quilmes + Papas Fritas a $10.000), válidas en el local o para take away."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Tienen opciones vegetarianas o veganas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Podés pedir cualquier hamburguesa de la carta en opción 100% plant-based reemplazando la carne por medallón NotBurger (NotCo) y pan vegano artesanal sin costo adicional."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se puede ir con mascotas (pet friendly)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, somos pet friendly. Podés acercarte con tu perro a nuestro espacio al aire libre en Macacha Güemes 260 sin ningún problema."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -89,13 +240,13 @@
       <div class="header-brand-right">
         <div id="storeStatusBadge" class="status-badge open header-status-pill">
           <span class="status-dot"></span>
-          <span id="storeStatusText">Abierto · 11:00 a 23:30 hs</span>
+          <span id="storeStatusText">Abierto · 12:00 a 23:30 hs</span>
         </div>
         <a href="https://wa.me/5491173558077?text=%C2%A1Hola%20Cope%20Burgers%20Puerto%20Madero!%20Les%20quer%C3%ADa%20hacer%20una%20consulta%3A" target="_blank" rel="noopener noreferrer" class="header-wa-cta">
           <span>💬</span>
           <span>WhatsApp</span>
         </a>
-        <span id="storeHoursText" class="sr-only">Todos los días 11:00 a 23:30 hs</span>
+        <span id="storeHoursText" class="sr-only">Todos los días 12:00 a 23:30 hs</span>
         <span id="takeawayNoticeText" class="sr-only">Carta Digital</span>
       </div>
     </div>
@@ -193,6 +344,77 @@
       <h3>No encontramos resultados</h3>
       <p>Probá buscando con otro nombre o seleccioná una categoría arriba.</p>
     </div>
+
+    <!-- =======================================================================
+         PREGUNTAS FRECUENTES (SEO LOCAL + RESPUESTAS ÚTILES PARA GOOGLE MAPS)
+         ======================================================================= -->
+    <section id="faqSection" class="faq-section" aria-labelledby="faqSectionTitle">
+      <div class="faq-header">
+        <span id="faqKicker" class="faq-kicker">INFO ÚTIL · DIQUE 4</span>
+        <h2 id="faqSectionTitle" class="faq-title">Preguntas Frecuentes</h2>
+        <p id="faqSubtitle" class="faq-subtitle">Todo lo que necesitás saber sobre Cope Burgers Puerto Madero.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-faq-q="1">¿Tienen mesas para sentarse o es solo take away?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="1">Trabajamos en formato ágil de mostrador con mesas al aire libre en terraza frente al Dique 4 (sin reservas ni servicio a la mesa). También podés pedir para llevar (take away) o con envío a domicilio por PedidosYa.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-faq-q="2">¿Dónde queda Cope Burgers Puerto Madero y cuáles son los horarios?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="2">Estamos en Macacha Güemes 260 (esquina Pierina Dealessi), Dique 4, Puerto Madero, CABA. Abrimos todos los días (lunes a domingos) de 12:00 a 23:30 hs, tanto para almuerzo como para cena.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-faq-q="3">¿Cómo hago un pedido para retirar o con delivery?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="3">Podés consultar toda la carta digital acá, acercarte directo al mostrador en Macacha Güemes 260 para retiro rápido (take away), escribirnos por WhatsApp al 11 7355-8077 o pedir con envío a domicilio a través de PedidosYa.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-faq-q="4">¿Qué medios de pago aceptan?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="4">Aceptamos tarjetas de crédito y débito, pagos sin contacto (NFC), Mercado Pago, transferencia bancaria y efectivo en el local.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-faq-q="5">¿Tienen promos de almuerzo o Happy Hour de cerveza?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="5">Sí. De lunes a viernes de 12:00 a 18:00 hs tenemos Promo Almuerzo (Cheeseburger + Papas Fritas a $10.900) y de lunes a viernes de 18:00 a 20:00 hs Promo After Office (2 Cervezas Quilmes + Papas Fritas a $10.000), válidas en el local o para take away.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-faq-q="6">¿Tienen opciones vegetarianas o veganas?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="6">Sí. Podés pedir cualquier hamburguesa de la carta en opción 100% plant-based reemplazando la carne por medallón NotBurger (NotCo) y pan vegano artesanal sin costo adicional.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary data-faq-q="7">¿Se puede ir con mascotas (pet friendly)?</summary>
+          <div class="faq-answer">
+            <p data-faq-a="7">Sí, somos pet friendly. Podés acercarte con tu perro a nuestro espacio al aire libre en Macacha Güemes 260 sin ningún problema.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cta-row">
+        <a id="faqMapsLink" href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky" target="_blank" rel="noopener noreferrer" class="faq-cta-btn faq-cta-primary">
+          📍 Cómo llegar (Google Maps)
+        </a>
+        <a id="faqWaLink" href="https://wa.me/5491173558077?text=%C2%A1Hola%20Cope%20Burgers%20Puerto%20Madero!%20Les%20quer%C3%ADa%20hacer%20una%20consulta%3A" target="_blank" rel="noopener noreferrer" class="faq-cta-btn faq-cta-secondary">
+          💬 Consultar por WhatsApp
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- =======================================================================
@@ -216,7 +438,7 @@
         <a href="https://wa.me/5491173558077?text=%C2%A1Hola%20Cope%20Burgers%20Puerto%20Madero!%20Les%20quer%C3%ADa%20hacer%20una%20consulta%3A" target="_blank" rel="noopener noreferrer" class="footer-link">
           💬 WhatsApp
         </a>
-        <span class="footer-schedule">🕒 12:00 a 23:00 hs</span>
+        <span class="footer-schedule">🕒 Todos los días 12:00 a 23:30 hs</span>
         <a href="./contabilidad.html" class="footer-link" title="Acceso al sistema de contabilidad y cajas">
           📊 Contabilidad
         </a>

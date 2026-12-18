@@ -26,11 +26,11 @@ window.COPE_CONFIG = {
 
   // Horarios de atención para Take Away
   SCHEDULE: {
-    openHour: 11,
+    openHour: 12,
     openMinute: 0,
     closeHour: 23,
     closeMinute: 30,
-    display: 'Lunes a Domingos de 11:00 a 23:30 hs'
+    display: 'Lunes a Domingos de 12:00 a 23:30 hs'
   },
 
   // Tiempo estimado de preparación base

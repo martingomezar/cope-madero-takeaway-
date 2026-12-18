@@ -275,6 +275,30 @@
     renderCategories();
     renderProducts();
     populatePaymentMethods();
+
+    // Sección FAQ (ES / EN / PT)
+    const faqKicker = document.getElementById('faqKicker');
+    if (faqKicker) faqKicker.textContent = t('faq_kicker');
+    const faqTitle = document.getElementById('faqSectionTitle');
+    if (faqTitle) faqTitle.textContent = t('faq_title');
+    const faqSubtitle = document.getElementById('faqSubtitle');
+    if (faqSubtitle) faqSubtitle.textContent = t('faq_subtitle');
+    const faqMapsLink = document.getElementById('faqMapsLink');
+    if (faqMapsLink) faqMapsLink.textContent = t('faq_cta_maps');
+    const faqWaLink = document.getElementById('faqWaLink');
+    if (faqWaLink) {
+      const msg = encodeURIComponent(t('wa_order_msg'));
+      faqWaLink.textContent = t('faq_cta_wa');
+      faqWaLink.href = `https://wa.me/5491173558077?text=${msg}`;
+    }
+    document.querySelectorAll('[data-faq-q]').forEach(el => {
+      el.textContent = t(`faq_q${el.dataset.faqQ}`);
+    });
+    document.querySelectorAll('[data-faq-a]').forEach(el => {
+      el.textContent = t(`faq_a${el.dataset.faqA}`);
+    });
+
+    renderStoreMeta();
   }
 
   // =========================================================================
@@ -320,18 +344,22 @@
     if (els.storeInstagramLink && CFG.INSTAGRAM_URL) els.storeInstagramLink.href = CFG.INSTAGRAM_URL;
     if (els.storeHoursText) els.storeHoursText.textContent = CFG.SCHEDULE.display;
 
-    // Calcular si está abierto
-    const openH = (CFG.SCHEDULE && CFG.SCHEDULE.openHour) || 11;
-    const closeH = (CFG.SCHEDULE && CFG.SCHEDULE.closeHour) || 23;
+    // Calcular si está abierto (comparación en minutos del día)
+    const openH = (CFG.SCHEDULE && CFG.SCHEDULE.openHour) ?? 12;
+    const openM = (CFG.SCHEDULE && CFG.SCHEDULE.openMinute) ?? 0;
+    const closeH = (CFG.SCHEDULE && CFG.SCHEDULE.closeHour) ?? 23;
+    const closeM = (CFG.SCHEDULE && CFG.SCHEDULE.closeMinute) ?? 30;
     const now = new Date();
-    const curHour = now.getHours();
-    const isOpen = curHour >= openH && curHour < closeH;
+    const curTotalMins = now.getHours() * 60 + now.getMinutes();
+    const openTotalMins = openH * 60 + openM;
+    const closeTotalMins = closeH * 60 + closeM;
+    const isOpen = curTotalMins >= openTotalMins && curTotalMins < closeTotalMins;
 
     if (els.storeStatusBadge) {
       els.storeStatusBadge.className = 'status-badge ' + (isOpen ? 'open' : 'closed');
       els.storeStatusText.textContent = isOpen
         ? (window.COPE_I18N ? window.COPE_I18N.t('status_open') : 'Abierto · Retiro en ' + CFG.PREP_MINUTES + ' min')
-        : (window.COPE_I18N ? window.COPE_I18N.t('status_closed') : 'Cerrado') + ' · Abre ' + openH + ':00 hs';
+        : (window.COPE_I18N ? window.COPE_I18N.t('status_closed') : 'Cerrado') + ' · Abre ' + String(openH).padStart(2, '0') + ':' + String(openM).padStart(2, '0') + ' hs';
     }
   }
 
