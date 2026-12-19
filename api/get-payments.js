@@ -128,22 +128,61 @@ export default async function handler(req, res) {
     const data = await mpRes.json();
 
     // Consulta complementaria sin filtro collector.id ni restricción de date_created
-    // para capturar transferencias/ingresos recientes o recién acreditados (date_last_updated)
+    // + merchant_orders/search para capturar pagos recién aprobados que /v1/payments/search aún no indexó
     let extraResults = [];
     if (offset === 0 && !req.query.begin_date) {
       try {
-        const recentUrl = 'https://api.mercadopago.com/v1/payments/search?sort=date_last_updated&criteria=desc&limit=30';
-        const recentRes = await fetch(recentUrl, {
-          headers: { Authorization: `Bearer ${token}` }
-        });
+        const [recentRes, moRes] = await Promise.all([
+          fetch('https://api.mercadopago.com/v1/payments/search?sort=date_last_updated&criteria=desc&limit=30', {
+            headers: { Authorization: `Bearer ${token}` }
+          }),
+          fetch('https://api.mercadopago.com/merchant_orders/search?sort=date_created&criteria=desc&limit=20', {
+            headers: { Authorization: `Bearer ${token}` }
+          })
+        ]);
+
         if (recentRes.ok) {
           const recentData = await recentRes.json();
           if (recentData && Array.isArray(recentData.results)) {
-            extraResults = recentData.results;
+            extraResults.push(...recentData.results);
+          }
+        }
+
+        const seenIds = new Set(
+          [...(data.results || []), ...extraResults]
+            .filter((p) => p && p.id != null)
+            .map((p) => String(p.id))
+        );
+
+        if (moRes.ok) {
+          const moData = await moRes.json();
+          const missingPaymentIds = [];
+          for (const ord of (moData.elements || [])) {
+            for (const mpPay of (ord.payments || [])) {
+              if (mpPay && mpPay.id != null && !seenIds.has(String(mpPay.id))) {
+                seenIds.add(String(mpPay.id));
+                missingPaymentIds.push(String(mpPay.id));
+              }
+            }
+          }
+
+          if (missingPaymentIds.length) {
+            const hydrated = await Promise.all(
+              missingPaymentIds.slice(0, 15).map((pid) =>
+                fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(pid)}`, {
+                  headers: { Authorization: `Bearer ${token}` }
+                })
+                  .then((r) => (r.ok ? r.json() : null))
+                  .catch(() => null)
+              )
+            );
+            hydrated.forEach((p) => {
+              if (p && p.id != null) extraResults.push(p);
+            });
           }
         }
       } catch (e) {
-        console.warn('[MercadoPago recent fallback]:', e.message);
+        console.warn('[MercadoPago recent/merchant_orders fallback]:', e.message);
       }
     }
 
