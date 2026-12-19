@@ -48,7 +48,7 @@ async function getMerchantInfo(token) {
 }
 
 export default async function handler(req, res) {
-  // CORS headers
+  // CORS & No-Cache headers
   res.setHeader('Access-Control-Allow-Credentials', true);
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET,OPTIONS');
@@ -56,6 +56,7 @@ export default async function handler(req, res) {
     'Access-Control-Allow-Headers',
     'X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, X-Caja-PIN'
   );
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -126,9 +127,41 @@ export default async function handler(req, res) {
 
     const data = await mpRes.json();
 
+    // Consulta complementaria sin filtro collector.id ni restricción de date_created
+    // para capturar transferencias/ingresos recientes o recién acreditados (date_last_updated)
+    let extraResults = [];
+    if (offset === 0 && !req.query.begin_date) {
+      try {
+        const recentUrl = 'https://api.mercadopago.com/v1/payments/search?sort=date_last_updated&criteria=desc&limit=30';
+        const recentRes = await fetch(recentUrl, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (recentRes.ok) {
+          const recentData = await recentRes.json();
+          if (recentData && Array.isArray(recentData.results)) {
+            extraResults = recentData.results;
+          }
+        }
+      } catch (e) {
+        console.warn('[MercadoPago recent fallback]:', e.message);
+      }
+    }
+
+    // Combinar y deduplicar por ID manteniendo orden más reciente primero
+    const byId = new Map();
+    for (const p of [...(data.results || []), ...extraResults]) {
+      if (p && p.id != null && !byId.has(String(p.id))) {
+        byId.set(String(p.id), p);
+      }
+    }
+    const rawResults = Array.from(byId.values()).sort((a, b) => {
+      const da = new Date(a.date_approved || a.date_created || 0).getTime();
+      const db = new Date(b.date_approved || b.date_created || 0).getTime();
+      return db - da;
+    });
+
     // FILTRO ESTRICTO: Solo COBROS / INGRESOS de ventas del comercio
     // Excluir compras, egresos, gastos o pagos salientes hechos por la cuenta
-    const rawResults = data.results || [];
     const salesOnly = rawResults.filter((p) => {
       // 1. Si el comercio fue el PAGADOR (egreso/gasto), descartar de inmediato
       if (merchantId && p.payer && String(p.payer.id) === merchantId) {
