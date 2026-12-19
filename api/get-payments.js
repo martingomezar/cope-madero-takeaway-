@@ -162,23 +162,28 @@ export default async function handler(req, res) {
 
     // FILTRO ESTRICTO: Solo COBROS / INGRESOS de ventas del comercio
     // Excluir compras, egresos, gastos o pagos salientes hechos por la cuenta
+    const rejectedByFilter = [];
     const salesOnly = rawResults.filter((p) => {
       // 1. Si el comercio fue el PAGADOR (egreso/gasto), descartar de inmediato
       if (merchantId && p.payer && String(p.payer.id) === merchantId) {
+        rejectedByFilter.push({ id: p.id, reason: 'payer_is_merchant', amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
         return false;
       }
       if (merchantEmail && p.payer && p.payer.email && p.payer.email.toLowerCase() === merchantEmail) {
+        rejectedByFilter.push({ id: p.id, reason: 'payer_email_is_merchant', amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
         return false;
       }
 
       // 2. Si el dinero fue cobrado por OTRA cuenta (collector_id diferente al de Cope), descartar
       if (merchantId && p.collector_id && String(p.collector_id) !== merchantId) {
+        rejectedByFilter.push({ id: p.id, reason: 'collector_mismatch:' + p.collector_id, amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
         return false;
       }
 
       // 3. Descartar operaciones personales/financieras que no son ventas de comida
       const opType = (p.operation_type || '').toLowerCase();
       if (['cellphone_recharge', 'investment', 'money_exchange', 'payment_addition'].includes(opType)) {
+        rejectedByFilter.push({ id: p.id, reason: 'opType:' + opType, amount: p.transaction_amount, date_created: p.date_created, payment_type_id: p.payment_type_id });
         return false;
       }
 
@@ -286,13 +291,36 @@ export default async function handler(req, res) {
       };
     });
 
-    return res.status(200).json({
+    const payload = {
       timestamp: new Date().toISOString(),
       merchant_id: merchantId,
       merchant_nickname: merchant ? merchant.nickname : null,
       paging: data.paging || null,
       payments: results
-    });
+    };
+    if (req.query.debug === '1') {
+      payload.debug_raw_count = rawResults.length;
+      payload.debug_rejected = rejectedByFilter.slice(0, 20);
+      try {
+        const moRes = await fetch('https://api.mercadopago.com/merchant_orders/search?sort=date_created&criteria=desc&limit=15', {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (moRes.ok) {
+          const moData = await moRes.json();
+          payload.debug_merchant_orders = (moData.elements || []).slice(0, 10).map((o) => ({
+            id: o.id,
+            status: o.status,
+            order_status: o.order_status,
+            total_amount: o.total_amount,
+            paid_amount: o.paid_amount,
+            date_created: o.date_created,
+            last_updated: o.last_updated,
+            payments: (o.payments || []).map((p) => ({ id: p.id, status: p.status, transaction_amount: p.transaction_amount }))
+          }));
+        }
+      } catch (e) {}
+    }
+    return res.status(200).json(payload);
   } catch (err) {
     console.error('Error fetching payments:', err);
     return res.status(500).json({ error: err.message });
