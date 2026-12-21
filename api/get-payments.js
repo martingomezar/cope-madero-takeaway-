@@ -127,13 +127,18 @@ export default async function handler(req, res) {
 
     const data = await mpRes.json();
 
-    // Consulta complementaria sin filtro collector.id ni restricción de date_created
-    // + merchant_orders/search para capturar pagos recién aprobados que /v1/payments/search aún no indexó
+    // Consulta complementaria (con collector.id) + merchant_orders/search
+    // para capturar cobros recién aprobados que /v1/payments/search aún no indexó,
+    // sin traer egresos ni pagos salientes hechos por la cuenta.
     let extraResults = [];
     if (offset === 0 && !req.query.begin_date) {
       try {
+        let recentUrl = 'https://api.mercadopago.com/v1/payments/search?sort=date_last_updated&criteria=desc&limit=30';
+        if (merchantId) {
+          recentUrl += `&collector.id=${encodeURIComponent(merchantId)}`;
+        }
         const [recentRes, moRes] = await Promise.all([
-          fetch('https://api.mercadopago.com/v1/payments/search?sort=date_last_updated&criteria=desc&limit=30', {
+          fetch(recentUrl, {
             headers: { Authorization: `Bearer ${token}` }
           }),
           fetch('https://api.mercadopago.com/merchant_orders/search?sort=date_created&criteria=desc&limit=20', {
@@ -203,6 +208,12 @@ export default async function handler(req, res) {
     // Excluir compras, egresos, gastos o pagos salientes hechos por la cuenta
     const rejectedByFilter = [];
     const salesOnly = rawResults.filter((p) => {
+      // 0. Descartar montos nulos o no positivos
+      if (!(Number(p.transaction_amount) > 0)) {
+        rejectedByFilter.push({ id: p.id, reason: 'non_positive_amount', amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
+        return false;
+      }
+
       // 1. Si el comercio fue el PAGADOR (egreso/gasto), descartar de inmediato
       if (merchantId && p.payer && String(p.payer.id) === merchantId) {
         rejectedByFilter.push({ id: p.id, reason: 'payer_is_merchant', amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
@@ -213,9 +224,13 @@ export default async function handler(req, res) {
         return false;
       }
 
-      // 2. Si el dinero fue cobrado por OTRA cuenta (collector_id diferente al de Cope), descartar
-      if (merchantId && p.collector_id && String(p.collector_id) !== merchantId) {
-        rejectedByFilter.push({ id: p.id, reason: 'collector_mismatch:' + p.collector_id, amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
+      // 2. Exigir que el cobrador sea ESTRICTAMENTE la cuenta de Cope
+      // En egresos/compras/transferencias salientes MP devuelve collector_id: null
+      const resolvedCollectorId = p.collector_id != null
+        ? String(p.collector_id)
+        : (p.collector && p.collector.id != null ? String(p.collector.id) : null);
+      if (merchantId && (!resolvedCollectorId || resolvedCollectorId !== merchantId)) {
+        rejectedByFilter.push({ id: p.id, reason: 'collector_mismatch:' + String(resolvedCollectorId), amount: p.transaction_amount, date_created: p.date_created, operation_type: p.operation_type, payment_type_id: p.payment_type_id });
         return false;
       }
 
@@ -325,7 +340,9 @@ export default async function handler(req, res) {
         delivery_apartment: deliveryApartment,
         delivery_fee: deliveryFee,
         uber_link: uberLink,
-        collector_id: p.collector_id ? String(p.collector_id) : null,
+        collector_id: p.collector_id != null
+          ? String(p.collector_id)
+          : (p.collector && p.collector.id != null ? String(p.collector.id) : null),
         operation_type: p.operation_type || null
       };
     });

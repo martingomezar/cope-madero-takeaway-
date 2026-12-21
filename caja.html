@@ -3272,10 +3272,20 @@
               }
             }
 
+            const expectedMerchantId = paymentsData.merchant_id ? String(paymentsData.merchant_id) : null;
             incomingPayments.forEach(p => {
               knownPaymentIds.add(p.id);
-              allPaymentsMap.set(p.id, p);
+              if (!expectedMerchantId || String(p.collector_id || '') === expectedMerchantId) {
+                allPaymentsMap.set(p.id, p);
+              }
             });
+            if (expectedMerchantId) {
+              for (const [pid, item] of allPaymentsMap.entries()) {
+                if (String(item.collector_id || '') !== expectedMerchantId) {
+                  allPaymentsMap.delete(pid);
+                }
+              }
+            }
             cachedPayments = Array.from(allPaymentsMap.values());
             applyFiltersAndRender(false);
           }
