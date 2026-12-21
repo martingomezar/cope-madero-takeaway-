@@ -249,6 +249,25 @@
       waBtn.setAttribute('aria-label', t('wa_order_btn') || 'WhatsApp');
     }
 
+    const heroLeadEl = document.getElementById('heroLeadText');
+    if (heroLeadEl) heroLeadEl.textContent = t('hero_lead');
+    const heroExploreEl = document.getElementById('heroExploreBtn');
+    if (heroExploreEl) heroExploreEl.textContent = t('hero_explore_btn');
+    const heroFeaturedTagEl = document.getElementById('heroFeaturedTag');
+    if (heroFeaturedTagEl) heroFeaturedTagEl.textContent = t('hero_featured_tag');
+    const heroWaEl = document.getElementById('heroWaCta');
+    if (heroWaEl) {
+      const msg = encodeURIComponent(t('wa_order_msg'));
+      heroWaEl.href = `https://wa.me/${CFG.WHATSAPP_NUMBER || '5491173558077'}?text=${msg}`;
+    }
+
+    const veggieTitleEl = document.getElementById('veggieBannerTitle');
+    if (veggieTitleEl) veggieTitleEl.textContent = t('veggie_banner_title');
+    const veggieDescEl = document.getElementById('veggieBannerDesc');
+    if (veggieDescEl) veggieDescEl.textContent = t('veggie_banner_desc');
+    const veggieCtaEl = document.getElementById('veggieBannerCta');
+    if (veggieCtaEl) veggieCtaEl.textContent = t('veggie_banner_cta');
+
     // Promociones Destacadas (Spotlight Bar)
     const slBadge = document.getElementById('spotlightLunchBadge');
     if (slBadge) slBadge.textContent = t('promo_lunch_badge');
@@ -274,6 +293,7 @@
 
     renderCategories();
     renderProducts();
+    updateSpotlightLiveState();
     populatePaymentMethods();
 
     // Sección FAQ (ES / EN / PT)
@@ -356,11 +376,34 @@
     const isOpen = curTotalMins >= openTotalMins && curTotalMins < closeTotalMins;
 
     if (els.storeStatusBadge) {
-      els.storeStatusBadge.className = 'status-badge ' + (isOpen ? 'open' : 'closed');
+      els.storeStatusBadge.className = 'status-badge header-status-pill ' + (isOpen ? 'open' : 'closed');
       els.storeStatusText.textContent = isOpen
         ? (window.COPE_I18N ? window.COPE_I18N.t('status_open') : 'Abierto · Retiro en ' + CFG.PREP_MINUTES + ' min')
         : (window.COPE_I18N ? window.COPE_I18N.t('status_closed') : 'Cerrado') + ' · Abre ' + String(openH).padStart(2, '0') + ':' + String(openM).padStart(2, '0') + ' hs';
     }
+    updateSpotlightLiveState();
+  }
+
+  function updateSpotlightLiveState() {
+    const lunchCard = document.querySelector('.promo-spotlight-card.lunch-promo');
+    const afterCard = document.querySelector('.promo-spotlight-card.after-office-promo');
+    const lunchProd = PRODUCTS.find((p) => p.id === 'promo-almuerzo-cheeseburger-papas');
+    const afterProd = PRODUCTS.find((p) => p.id === 'promo-after-office-cervezas-papas');
+    const liveLabel = window.COPE_I18N ? window.COPE_I18N.t('promo_live_now') : '🟢 Disponible ahora';
+
+    [
+      { card: lunchCard, prod: lunchProd, badgeId: 'spotlightLunchBadge', key: 'promo_lunch_badge' },
+      { card: afterCard, prod: afterProd, badgeId: 'spotlightAfterBadge', key: 'promo_after_badge' }
+    ].forEach(({ card, prod, badgeId, key }) => {
+      if (!card || !prod) return;
+      const isLive = isPromoAvailableNow(prod);
+      card.classList.toggle('is-live-now', isLive);
+      const badgeEl = document.getElementById(badgeId);
+      if (badgeEl) {
+        const baseText = window.COPE_I18N ? window.COPE_I18N.t(key) : badgeEl.textContent;
+        badgeEl.textContent = isLive ? `${liveLabel} · ${baseText.replace(/^[^\wÀ-ÿ]+/, '').trim()}` : baseText;
+      }
+    });
   }
 
   // =========================================================================
@@ -393,6 +436,10 @@
         currentCategory = btn.dataset.category;
         renderCategories();
         renderProducts();
+        const activeBtn = els.categoriesNav.querySelector('.category-pill.active');
+        if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+          activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
       });
     });
   }
@@ -434,6 +481,61 @@
     return tags.slice(0, 3);
   }
 
+  function renderProductCardHtml(origProd, staggerIndex) {
+    const prod = window.COPE_I18N ? window.COPE_I18N.getLocalizedProduct(origProd) : origProd;
+
+    // Precio a mostrar en tarjeta
+    let priceHtml = '';
+    if (prod.hasVariants && Array.isArray(prod.variants)) {
+      const minP = Math.min(...prod.variants.map((v) => v.price));
+      priceHtml = `<span class="price-prefix">Desde</span> <span class="price-value">${formatMoney(minP)}</span>`;
+    } else {
+      priceHtml = `<span class="price-value">${formatMoney(prod.price)}</span>`;
+    }
+
+    const badgeHtml = prod.badge
+      ? `<span class="card-badge">${prod.badge}</span>`
+      : '';
+
+    const quickTags = getProductQuickTags(origProd);
+    const quickTagsHtml = quickTags.length
+      ? `<div class="card-tags">${quickTags.map((tg) => `<span class="card-tag tag-${tg.type}">${tg.label}</span>`).join('')}</div>`
+      : '';
+
+    const isCustomizable = origProd.hasVariants || origProd.hasDrinkSelection || origProd.canAddExtraMeat || origProd.hasVeggieOption || origProd.canAddExtraCheddar || origProd.canAddExtraBacon;
+    const promoOpen = !origProd.isPromo || isPromoAvailableNow(origProd);
+    const btnDisabled = !promoOpen;
+    const btnLabel = !promoOpen && origProd.promoSchedule
+      ? `⏰ Solo ${origProd.promoSchedule.startHour} a ${origProd.promoSchedule.endHour} hs`
+      : (isCustomizable
+        ? (window.COPE_I18N ? window.COPE_I18N.t('btn_customize') : 'Personalizar')
+        : (window.COPE_I18N ? `+ ${window.COPE_I18N.t('btn_add')}` : '+ Agregar'));
+    const detailLabel = window.COPE_I18N ? window.COPE_I18N.t('card_view_detail') : 'Ver detalle';
+    const actionBtnHtml = CFG.ENABLE_ORDERING
+      ? `<button type="button" class="btn btn-sm btn-primary btn-add" ${btnDisabled ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''} data-quick-id="${prod.id}">${btnLabel}</button>`
+      : `<span class="card-detail-chip">${detailLabel} <span class="card-detail-arrow" aria-hidden="true">→</span></span>`;
+
+    return `
+      <article class="product-card ${origProd.isPromo ? 'is-promo-card' : ''}" style="--stagger-i:${Math.min(staggerIndex, 10)}" data-product-id="${origProd.id}">
+        <div class="card-image-wrap">
+          <img src="${prod.image}" alt="${prod.name}" class="card-img" loading="lazy" />
+          ${badgeHtml}
+        </div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3 class="card-title">${prod.name}</h3>
+          </div>
+          ${quickTagsHtml}
+          <p class="card-desc">${prod.description}</p>
+          <div class="card-footer">
+            <div class="card-price">${priceHtml}</div>
+            ${actionBtnHtml}
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   function renderProducts() {
     if (!els.productsGrid) return;
 
@@ -464,6 +566,7 @@
     }
 
     if (!filtered.length) {
+      els.productsGrid.classList.remove('is-grouped');
       els.productsGrid.innerHTML = '';
       els.emptySearchState.classList.remove('hidden');
       return;
@@ -471,59 +574,34 @@
 
     els.emptySearchState.classList.add('hidden');
 
-    els.productsGrid.innerHTML = filtered.map((origProd) => {
-      const prod = window.COPE_I18N ? window.COPE_I18N.getLocalizedProduct(origProd) : origProd;
-
-      // Precio a mostrar en tarjeta
-      let priceHtml = '';
-      if (prod.hasVariants && Array.isArray(prod.variants)) {
-        const minP = Math.min(...prod.variants.map((v) => v.price));
-        priceHtml = `<span class="price-prefix">Desde</span> <span class="price-value">${formatMoney(minP)}</span>`;
-      } else {
-        priceHtml = `<span class="price-value">${formatMoney(prod.price)}</span>`;
-      }
-
-      const badgeHtml = prod.badge
-        ? `<span class="card-badge">${prod.badge}</span>`
-        : '';
-
-      const quickTags = getProductQuickTags(origProd);
-      const quickTagsHtml = quickTags.length
-        ? `<div class="card-tags">${quickTags.map((t) => `<span class="card-tag tag-${t.type}">${t.label}</span>`).join('')}</div>`
-        : '';
-
-      const isCustomizable = origProd.hasVariants || origProd.hasDrinkSelection || origProd.canAddExtraMeat || origProd.hasVeggieOption || origProd.canAddExtraCheddar || origProd.canAddExtraBacon;
-      const promoOpen = !origProd.isPromo || isPromoAvailableNow(origProd);
-      const btnDisabled = !promoOpen;
-      const btnLabel = !promoOpen && origProd.promoSchedule
-        ? `⏰ Solo ${origProd.promoSchedule.startHour} a ${origProd.promoSchedule.endHour} hs`
-        : (isCustomizable
-          ? (window.COPE_I18N ? window.COPE_I18N.t('btn_customize') : 'Personalizar')
-          : (window.COPE_I18N ? `+ ${window.COPE_I18N.t('btn_add')}` : '+ Agregar'));
-      const actionBtnHtml = CFG.ENABLE_ORDERING
-        ? `<button type="button" class="btn btn-sm btn-primary btn-add" ${btnDisabled ? 'disabled style="opacity:0.55; cursor:not-allowed;"' : ''} data-quick-id="${prod.id}">${btnLabel}</button>`
-        : '';
-
-      return `
-        <article class="product-card ${origProd.isPromo ? 'is-promo-card' : ''}" data-product-id="${origProd.id}">
-          <div class="card-image-wrap">
-            <img src="${prod.image}" alt="${prod.name}" class="card-img" loading="lazy" />
-            ${badgeHtml}
-          </div>
-          <div class="card-body">
-            <div class="card-title-row">
-              <h3 class="card-title">${prod.name}</h3>
+    if (currentCategory === 'todas' && !q) {
+      const groupOrder = ['promos', 'simples', 'dobles', 'combos', 'acompanamientos', 'bebidas'];
+      const groupsHtml = groupOrder.map((catId) => {
+        const items = filtered.filter((p) => p.category === catId);
+        if (!items.length) return '';
+        const catMeta = CATEGORIES.find((c) => c.id === catId) || { id: catId, label: catId, icon: '🍔' };
+        const locCat = window.COPE_I18N ? window.COPE_I18N.getLocalizedCategory(catMeta) : catMeta;
+        return `
+          <section class="menu-category-group" data-group="${catId}">
+            <div class="category-group-header">
+              <span class="category-group-icon" aria-hidden="true">${catMeta.icon || '🍔'}</span>
+              <h2 class="category-group-title">${locCat.label}</h2>
+              <span class="category-group-count">${items.length}</span>
+              <span class="category-group-rule" aria-hidden="true"></span>
             </div>
-            ${quickTagsHtml}
-            <p class="card-desc">${prod.description}</p>
-            <div class="card-footer">
-              <div class="card-price">${priceHtml}</div>
-              ${actionBtnHtml}
+            <div class="products-grid">
+              ${items.map((origProd, idx) => renderProductCardHtml(origProd, idx)).join('')}
             </div>
-          </div>
-        </article>
-      `;
-    }).join('');
+          </section>
+        `;
+      }).join('');
+
+      els.productsGrid.classList.add('is-grouped');
+      els.productsGrid.innerHTML = groupsHtml;
+    } else {
+      els.productsGrid.classList.remove('is-grouped');
+      els.productsGrid.innerHTML = filtered.map((origProd, idx) => renderProductCardHtml(origProd, idx)).join('');
+    }
 
     // Eventos en tarjetas
     els.productsGrid.querySelectorAll('.product-card').forEach((card) => {
@@ -687,10 +765,22 @@
     updateModalQtyDisplay();
 
     if (!CFG.ENABLE_ORDERING) {
-      const modalFooter = els.btnModalAddCart ? els.btnModalAddCart.closest('.modal-footer-actions') : null;
-      if (modalFooter) modalFooter.classList.add('hidden');
+      const qtyRow = document.querySelector('#productModalBackdrop .qty-control-row');
+      if (qtyRow) qtyRow.classList.add('hidden');
       if (els.modalNotesInput && els.modalNotesInput.closest('.form-group')) {
         els.modalNotesInput.closest('.form-group').classList.add('hidden');
+      }
+      if (els.btnModalAddCart) {
+        els.btnModalAddCart.disabled = false;
+        els.btnModalAddCart.style.opacity = '1';
+        els.btnModalAddCart.style.cursor = 'pointer';
+        els.btnModalAddCart.classList.add('is-carta-wa-btn');
+      }
+      if (els.btnModalAddCartLabel) {
+        els.btnModalAddCartLabel.textContent = window.COPE_I18N ? window.COPE_I18N.t('modal_wa_consult') : '💬 Consultar por este producto';
+      }
+      if (els.modalAddCartPrice) {
+        els.modalAddCartPrice.style.display = 'inline-flex';
       }
     } else if (origProd.isPromo && !isPromoAvailableNow(origProd)) {
       if (els.btnModalAddCart) {
@@ -1581,7 +1671,19 @@
 
     els.btnModalAddCart.addEventListener('click', () => {
       if (!CFG.ENABLE_ORDERING) {
-        showToast(window.COPE_I18N ? window.COPE_I18N.t('coming_soon_order') : 'Próximamente podrás pedir aquí');
+        if (!activeModalProduct) return;
+        const locProd = window.COPE_I18N ? window.COPE_I18N.getLocalizedProduct(activeModalProduct) : activeModalProduct;
+        const baseMsg = window.COPE_I18N ? window.COPE_I18N.t('wa_order_msg') : '¡Hola Cope Burgers Puerto Madero! Les quería hacer una consulta:';
+        const extras = [];
+        if (activeModalIsVeggie) extras.push('Opción NotBurger Veggie');
+        if (activeModalHasExtraMeat) extras.push('Extra Carne');
+        if (activeModalHasExtraCheddar) extras.push('Extra Cheddar');
+        if (activeModalHasExtraBacon) extras.push('Extra Bacon');
+        if (activeModalDrink) extras.push(activeModalDrink);
+        const detail = extras.length ? ` (${extras.join(', ')})` : '';
+        const fullMsg = encodeURIComponent(`${baseMsg} ${locProd.name}${detail}`);
+        const waNum = CFG.WHATSAPP_NUMBER || '5491173558077';
+        window.open(`https://wa.me/${waNum}?text=${fullMsg}`, '_blank', 'noopener');
         return;
       }
       if (!activeModalProduct) return;
@@ -1638,6 +1740,34 @@
       const prod = PRODUCTS.find((x) => x.id === productId);
       if (prod) openProductModal(prod);
     };
+
+    // Acceso rápido público para seleccionar categoría y scrollear al menú
+    window.copeSelectCategory = function(catId) {
+      currentCategory = catId || 'todas';
+      searchQuery = '';
+      if (els.searchInput) els.searchInput.value = '';
+      if (els.clearSearchBtn) els.clearSearchBtn.classList.add('hidden');
+      renderCategories();
+      renderProducts();
+      const stage = document.getElementById('menuNavStage');
+      if (stage && typeof stage.scrollIntoView === 'function') {
+        stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const activeBtn = els.categoriesNav && els.categoriesNav.querySelector('.category-pill.active');
+      if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+        setTimeout(() => activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }), 220);
+      }
+    };
+
+    // Estado elevado al hacer scroll en la barra sticky de categorías
+    const menuStageEl = document.getElementById('menuNavStage');
+    if (menuStageEl) {
+      const onScroll = () => {
+        menuStageEl.classList.toggle('is-scrolled', window.scrollY > 260);
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);
