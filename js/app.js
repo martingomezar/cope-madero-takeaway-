@@ -9,6 +9,14 @@
 
   const STORAGE_USER_KEY = 'cope_madero_user_v1';
 
+  // Inyectar modales de carrito y checkout únicamente cuando los pedidos online estén activos
+  if (CFG.ENABLE_ORDERING && window.COPE_ORDERING_MODALS_HTML && !document.getElementById('checkoutModalBackdrop')) {
+    const productModal = document.getElementById('productModalBackdrop');
+    if (productModal) {
+      productModal.insertAdjacentHTML('afterend', window.COPE_ORDERING_MODALS_HTML);
+    }
+  }
+
   let currentCategory = 'todas';
   let searchQuery = '';
   let activeModalProduct = null;
@@ -335,8 +343,8 @@
 
     // Cargar datos previos de usuario
     const user = getSavedUserData();
-    if (user.name) els.checkoutName.value = user.name;
-    if (user.phone) els.checkoutPhone.value = user.phone;
+    if (user.name && els.checkoutName) els.checkoutName.value = user.name;
+    if (user.phone && els.checkoutPhone) els.checkoutPhone.value = user.phone;
 
     // Detectar retorno de Mercado Pago
     const urlParams = new URLSearchParams(window.location.search);
@@ -518,7 +526,7 @@
     return `
       <article class="product-card ${origProd.isPromo ? 'is-promo-card' : ''}" style="--stagger-i:${Math.min(staggerIndex, 10)}" data-product-id="${origProd.id}">
         <div class="card-image-wrap">
-          <img src="${prod.image}" alt="${prod.name}" class="card-img" loading="lazy" />
+          <img src="${prod.image}" alt="${prod.name}" class="card-img" width="720" height="720" loading="lazy" />
           ${badgeHtml}
         </div>
         <div class="card-body">
@@ -862,34 +870,39 @@
 
     // Actualizar barra inferior flotante
     if (!CFG.ENABLE_ORDERING) {
-      els.bottomCartBar.classList.add('hidden');
+      if (els.bottomCartBar) els.bottomCartBar.classList.add('hidden');
       closeCartDrawer();
       closeCheckoutModal();
     } else if (count > 0) {
-      if (els.bottomCartCount) els.bottomCartCount.style.display = '';
-      if (els.bottomCartTotal) els.bottomCartTotal.style.display = '';
+      if (els.bottomCartCount) {
+        els.bottomCartCount.style.display = '';
+        els.bottomCartCount.textContent = count === 1 ? '1 ítem' : count + ' ítems';
+      }
+      if (els.bottomCartTotal) {
+        els.bottomCartTotal.style.display = '';
+        els.bottomCartTotal.textContent = formatMoney(total);
+      }
       if (els.bottomCartLabel) els.bottomCartLabel.textContent = 'Ver Pedido';
-      els.bottomCartCount.textContent = count === 1 ? '1 ítem' : count + ' ítems';
-      els.bottomCartTotal.textContent = formatMoney(total);
-      els.bottomCartBar.classList.remove('hidden');
+      if (els.bottomCartBar) els.bottomCartBar.classList.remove('hidden');
     } else {
-      els.bottomCartBar.classList.add('hidden');
+      if (els.bottomCartBar) els.bottomCartBar.classList.add('hidden');
       closeCartDrawer();
       closeCheckoutModal();
     }
 
     // Actualizar lista en Cart Drawer
+    if (!els.cartItemsList) return;
     if (!items.length) {
-      els.cartEmptyNotice.classList.remove('hidden');
-      els.cartSummaryBox.classList.add('hidden');
+      if (els.cartEmptyNotice) els.cartEmptyNotice.classList.remove('hidden');
+      if (els.cartSummaryBox) els.cartSummaryBox.classList.add('hidden');
       els.cartItemsList.innerHTML = '';
       return;
     }
 
-    els.cartEmptyNotice.classList.add('hidden');
-    els.cartSummaryBox.classList.remove('hidden');
-    els.cartSubtotalText.textContent = formatMoney(total);
-    els.cartTotalText.textContent = formatMoney(total);
+    if (els.cartEmptyNotice) els.cartEmptyNotice.classList.add('hidden');
+    if (els.cartSummaryBox) els.cartSummaryBox.classList.remove('hidden');
+    if (els.cartSubtotalText) els.cartSubtotalText.textContent = formatMoney(total);
+    if (els.cartTotalText) els.cartTotalText.textContent = formatMoney(total);
 
     els.cartItemsList.innerHTML = items.map((item) => {
       const details = [];
@@ -958,11 +971,13 @@
       showToast('Tu carrito está vacío. ¡Elegí tu hamburguesa favorita!');
       return;
     }
+    if (!els.cartDrawerBackdrop) return;
     els.cartDrawerBackdrop.classList.remove('hidden');
     document.body.classList.add('modal-open');
   }
 
   function closeCartDrawer() {
+    if (!els.cartDrawerBackdrop) return;
     els.cartDrawerBackdrop.classList.add('hidden');
     document.body.classList.remove('modal-open');
   }
@@ -1150,7 +1165,7 @@
   }
 
   function openCheckoutModal() {
-    if (Cart.getCount() === 0) return;
+    if (Cart.getCount() === 0 || !els.checkoutModalBackdrop) return;
     closeCartDrawer();
 
     populatePickupTimeSlots();
@@ -1192,6 +1207,7 @@
   }
 
   function closeCheckoutModal() {
+    if (!els.checkoutModalBackdrop) return;
     els.checkoutModalBackdrop.classList.add('hidden');
     document.body.classList.remove('modal-open');
   }
@@ -1480,8 +1496,10 @@
       els.btnReopenWhatsApp.style.display = 'block';
     }
 
-    els.successModalBackdrop.classList.remove('hidden');
-    document.body.classList.add('modal-open');
+    if (els.successModalBackdrop) {
+      els.successModalBackdrop.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    }
     showToast(`✓ ¡Pedido #${order.orderId} confirmado en cocina!`);
   }
 
@@ -1489,18 +1507,21 @@
     const waUrl = `https://wa.me/${CFG.WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     lastGeneratedWaUrl = waUrl;
 
-    els.successCustomerName.textContent = name;
-    els.successPickupTime.textContent = pickupTimeStr;
-    els.successTotalText.textContent = formatMoney(total);
+    if (els.successCustomerName) els.successCustomerName.textContent = name;
+    if (els.successPickupTime) els.successPickupTime.textContent = pickupTimeStr;
+    if (els.successTotalText) els.successTotalText.textContent = formatMoney(total);
 
     Cart.clearCart();
     closeCheckoutModal();
 
-    els.successModalBackdrop.classList.remove('hidden');
-    document.body.classList.add('modal-open');
+    if (els.successModalBackdrop) {
+      els.successModalBackdrop.classList.remove('hidden');
+      document.body.classList.add('modal-open');
+    }
   }
 
   function closeSuccessModal() {
+    if (!els.successModalBackdrop) return;
     els.successModalBackdrop.classList.add('hidden');
     document.body.classList.remove('modal-open');
   }
@@ -1531,20 +1552,24 @@
       els.searchInput.focus();
     });
 
-    els.btnOpenCart.addEventListener('click', openCartDrawer);
-    els.btnCloseCart.addEventListener('click', closeCartDrawer);
-    els.cartDrawerBackdrop.addEventListener('click', (e) => {
-      if (e.target === els.cartDrawerBackdrop) closeCartDrawer();
-    });
+    if (els.btnOpenCart) els.btnOpenCart.addEventListener('click', openCartDrawer);
+    if (els.btnCloseCart) els.btnCloseCart.addEventListener('click', closeCartDrawer);
+    if (els.cartDrawerBackdrop) {
+      els.cartDrawerBackdrop.addEventListener('click', (e) => {
+        if (e.target === els.cartDrawerBackdrop) closeCartDrawer();
+      });
+    }
 
-    els.btnClearCart.addEventListener('click', () => {
-      if (confirm('¿Seguro que querés vaciar todo el carrito?')) {
-        Cart.clearCart();
-      }
-    });
+    if (els.btnClearCart) {
+      els.btnClearCart.addEventListener('click', () => {
+        if (confirm('¿Seguro que querés vaciar todo el carrito?')) {
+          Cart.clearCart();
+        }
+      });
+    }
 
-    els.btnGoToCheckout.addEventListener('click', openCheckoutModal);
-    els.btnCloseCheckout.addEventListener('click', closeCheckoutModal);
+    if (els.btnGoToCheckout) els.btnGoToCheckout.addEventListener('click', openCheckoutModal);
+    if (els.btnCloseCheckout) els.btnCloseCheckout.addEventListener('click', closeCheckoutModal);
 
     const btnVeggie = document.getElementById('btnFilterVeggieBanner');
     if (btnVeggie) {
@@ -1555,9 +1580,11 @@
         if (els.productsGrid) els.productsGrid.scrollIntoView({ behavior: 'smooth' });
       });
     }
-    els.checkoutModalBackdrop.addEventListener('click', (e) => {
-      if (e.target === els.checkoutModalBackdrop) closeCheckoutModal();
-    });
+    if (els.checkoutModalBackdrop) {
+      els.checkoutModalBackdrop.addEventListener('click', (e) => {
+        if (e.target === els.checkoutModalBackdrop) closeCheckoutModal();
+      });
+    }
 
     if (els.orderTypeTakeaway) {
       els.orderTypeTakeaway.addEventListener('change', updateDeliveryMode);
@@ -1575,14 +1602,18 @@
       els.deliveryNeighborhood.addEventListener('change', fetchUberQuote);
     }
 
-    els.pickupTimeAsap.addEventListener('change', () => {
-      els.scheduledTimeWrapper.classList.add('hidden');
-    });
-    els.pickupTimeScheduled.addEventListener('change', () => {
-      els.scheduledTimeWrapper.classList.remove('hidden');
-    });
+    if (els.pickupTimeAsap && els.scheduledTimeWrapper) {
+      els.pickupTimeAsap.addEventListener('change', () => {
+        els.scheduledTimeWrapper.classList.add('hidden');
+      });
+    }
+    if (els.pickupTimeScheduled && els.scheduledTimeWrapper) {
+      els.pickupTimeScheduled.addEventListener('change', () => {
+        els.scheduledTimeWrapper.classList.remove('hidden');
+      });
+    }
 
-    els.checkoutForm.addEventListener('submit', handleSubmitOrder);
+    if (els.checkoutForm) els.checkoutForm.addEventListener('submit', handleSubmitOrder);
 
     els.btnCloseProductModal.addEventListener('click', closeProductModal);
     els.productModalBackdrop.addEventListener('click', (e) => {
@@ -1716,22 +1747,26 @@
       });
     }
 
-    els.btnReopenWhatsApp.addEventListener('click', () => {
-      if (lastGeneratedWaUrl) {
-        window.open(lastGeneratedWaUrl, '_blank');
-      }
-    });
+    if (els.btnReopenWhatsApp) {
+      els.btnReopenWhatsApp.addEventListener('click', () => {
+        if (lastGeneratedWaUrl) {
+          window.open(lastGeneratedWaUrl, '_blank');
+        }
+      });
+    }
 
-    els.btnNewOrder.addEventListener('click', () => {
-      closeSuccessModal();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
+    if (els.btnNewOrder) {
+      els.btnNewOrder.addEventListener('click', () => {
+        closeSuccessModal();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!els.productModalBackdrop.classList.contains('hidden')) closeProductModal();
-        else if (!els.checkoutModalBackdrop.classList.contains('hidden')) closeCheckoutModal();
-        else if (!els.cartDrawerBackdrop.classList.contains('hidden')) closeCartDrawer();
+        if (els.productModalBackdrop && !els.productModalBackdrop.classList.contains('hidden')) closeProductModal();
+        else if (els.checkoutModalBackdrop && !els.checkoutModalBackdrop.classList.contains('hidden')) closeCheckoutModal();
+        else if (els.cartDrawerBackdrop && !els.cartDrawerBackdrop.classList.contains('hidden')) closeCartDrawer();
       }
     });
 

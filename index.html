@@ -2,12 +2,12 @@
 <html lang="es-AR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0047bb" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Cope Burgers Puerto Madero — Hamburguesas, Papas y Cerveza en Dique 4</title>
+  <title>Cope Burgers Puerto Madero — Hamburguesas en Dique 4</title>
   <meta name="description" content="Carta digital de Cope Burgers Puerto Madero (Macacha Güemes 260, Dique 4): hamburguesas estilo americano, papas fritas, nuggets tempura, cerveza fría y opciones 100% veganas NotBurger. Todos los días de 12:00 a 23:30 hs." />
   <link rel="canonical" href="https://cope-madero-takeaway.vercel.app/" />
 
@@ -35,149 +35,464 @@
   <!-- Datos Estructurados (Schema.org Restaurant + FAQPage) -->
   <script type="application/ld+json">
   {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Restaurant",
-        "@id": "https://cope-madero-takeaway.vercel.app/#restaurant",
-        "name": "Cope Burgers Puerto Madero",
-        "alternateName": "Cope Burgers",
-        "description": "Cope Burgers Puerto Madero prepara hamburguesas estilo americano en pan de papa y brioche, papas fritas crocantes, nuggets tempura, cerveza fría y opciones 100% veganas NotBurger en Macacha Güemes 260, Dique 4, Puerto Madero.",
-        "url": "https://cope-madero-takeaway.vercel.app/",
-        "hasMenu": "https://cope-madero-takeaway.vercel.app/",
-        "image": [
-          "https://cope-madero-takeaway.vercel.app/img/cope-brand-digital.png",
-          "https://cope-madero-takeaway.vercel.app/img/logo.jpg",
-          "https://cope-madero-takeaway.vercel.app/img/promo-cheeseburger-papas.jpeg"
-        ],
-        "telephone": "+54-11-7355-8077",
-        "priceRange": "$$",
-        "currenciesAccepted": "ARS",
-        "paymentAccepted": "Efectivo, Tarjeta de Crédito, Tarjeta de Débito, Mercado Pago, NFC, Transferencia",
-        "servesCuisine": [
-          "Hamburguesas",
-          "Americana",
-          "Comida rápida",
-          "Opciones veganas",
-          "Cerveza"
-        ],
-        "acceptsReservations": false,
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Macacha Güemes 260",
-          "addressLocality": "Puerto Madero, Ciudad Autónoma de Buenos Aires",
-          "addressRegion": "CABA",
-          "postalCode": "C1107ABC",
-          "addressCountry": "AR"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -34.6049118,
-          "longitude": -58.3647468
-        },
-        "hasMap": "https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky",
-        "sameAs": [
-          "https://www.instagram.com/cope_burgers/",
-          "https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky"
-        ],
-        "openingHoursSpecification": [
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Restaurant",
+      "@id": "https://cope-madero-takeaway.vercel.app/#restaurant",
+      "name": "Cope Burgers Puerto Madero",
+      "alternateName": "Cope Burgers",
+      "description": "Cope Burgers Puerto Madero prepara hamburguesas estilo americano en pan de papa y brioche, papas fritas crocantes, nuggets tempura, cerveza fría y opciones 100% veganas NotBurger en Macacha Güemes 260, Dique 4, Puerto Madero.",
+      "url": "https://cope-madero-takeaway.vercel.app/",
+      "hasMenu": {
+        "@type": "Menu",
+        "name": "Carta Cope Burgers Puerto Madero",
+        "url": "https://cope-madero-takeaway.vercel.app/#menuNavStage",
+        "hasMenuSection": [
           {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-              "Sunday"
-            ],
-            "opens": "12:00",
-            "closes": "23:30"
-          }
-        ],
-        "amenityFeature": [
-          {
-            "@type": "LocationFeatureSpecification",
-            "name": "Asientos al aire libre",
-            "value": true
+            "@type": "MenuSection",
+            "name": "Promociones",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "Promo Almuerzo: Cheeseburger + Papas",
+                "description": "Cheese Burger Simple (110g de carne vacuna seleccionada) con cheddar americano fundido y mayo de la casa en pan de papa tostado con manteca + Porción de Papas Fritas Cope doradas y crujientes. Exclusivo para consumo en el local o retiro por Take Away (Lunes a Viernes de 12:00 a 18:00 hs).",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "10900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Promo After Office: 2 Cervezas + Papas Fritas",
+                "description": "2 Cervezas Quilmes heladas (tirada/lata) bien refrescantes + Porción de Papas Fritas Cope doradas al estilo americano con sal marina para compartir. Exclusivo para consumo en el local o retiro por Take Away (Lunes a Viernes de 18:00 a 20:00 hs).",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "10000",
+                  "priceCurrency": "ARS"
+                }
+              }
+            ]
           },
           {
-            "@type": "LocationFeatureSpecification",
-            "name": "Pet friendly",
-            "value": true
+            "@type": "MenuSection",
+            "name": "Hamburguesas Simples",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "Cheese Burger Simple",
+                "description": "Carne vacuna seleccionada (110g), cheddar americano fundido y mayo de la casa en pan de papa tostado con manteca.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "9500",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Cheese & Bacon Simple",
+                "description": "Carne vacuna seleccionada (110g), cheddar americano, bacon crocante ahumado y cebolla crispy en pan de papa.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "9900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Clásica Simple",
+                "description": "Carne vacuna seleccionada (110g), cheddar, rodajas de tomate fresco, lechuga capuchina y la auténtica Salsa Cope.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "9900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Gran Cope Simple",
+                "description": "Carne vacuna seleccionada (110g), cheddar americano, cebolla picada, lechuga, pepinillos agridulces y salsa Thousand Island.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "9900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              }
+            ]
           },
           {
-            "@type": "LocationFeatureSpecification",
-            "name": "Opciones 100% veganas (NotBurger)",
-            "value": true
+            "@type": "MenuSection",
+            "name": "Hamburguesas Dobles",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "Cheese Burger Doble",
+                "description": "Doble carne vacuna seleccionada (220g), doble cheddar americano fundido y mayo de la casa en pan de papa.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "13500",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Cheese & Bacon Doble",
+                "description": "Doble carne vacuna seleccionada (220g), doble cheddar americano, abundante bacon crocante ahumado y cebolla crispy.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "13900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Clásica Doble",
+                "description": "Doble carne vacuna seleccionada (220g), doble cheddar, rodajas de tomate fresco, lechuga crujiente y Salsa Cope.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "13900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Gran Cope Doble",
+                "description": "Doble carne vacuna seleccionada (220g), doble cheddar, cebolla picada, lechuga, pepinillos encurtidos y Thousand Island.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "13900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              }
+            ]
+          },
+          {
+            "@type": "MenuSection",
+            "name": "Combos con Bebida",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "Combo Cheese Burger",
+                "description": "Cheese Burger Simple (110g) + Porción de Papas Fritas Cope + Bebida sin alcohol a elección (Pepsi, 7up o Agua). Podés sumar Extra Carne.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "16500",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Combo Cheese & Bacon",
+                "description": "Cheese & Bacon Simple (110g) + Porción de Papas Fritas Cope + Bebida sin alcohol a elección. Podés sumar Extra Carne.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "16900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Combo Clásica",
+                "description": "Clásica Simple (110g) + Porción de Papas Fritas Cope + Bebida sin alcohol a elección. Podés sumar Extra Carne.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "16900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Combo Gran Cope",
+                "description": "Gran Cope Simple (110g) + Porción de Papas Fritas Cope + Bebida a elección. Podés sumar Extra Carne.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "16900",
+                  "priceCurrency": "ARS"
+                },
+                "suitableForDiet": "https://schema.org/VeganDiet"
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Sampler Cope (3 Burgers + Papas + Bebida)",
+                "description": "1 Cheese Burger + 1 Cheese & Bacon + 1 Clásica + 1 Porción de Papas Fritas + 1 Bebida sin alcohol a elección.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "32000",
+                  "priceCurrency": "ARS"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "MenuSection",
+            "name": "Papas y Nuggets",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "Papas Fritas Cope",
+                "description": "Porción generosa de papas fritas bastón crujientes, doradas en su punto justo al estilo americano con sal marina.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "5000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Nuggets x 10 un.",
+                "description": "10 nuggets de pollo rebozados en tempura, dorados y súper crocantes en nuestra bolsita Cope.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "11500",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Nuggets x 10 un. + Papas Fritas",
+                "description": "10 nuggets de pollo rebozados en tempura, dorados y súper crocantes, acompañados con una porción de Papas Fritas Cope.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "15500",
+                  "priceCurrency": "ARS"
+                }
+              }
+            ]
+          },
+          {
+            "@type": "MenuSection",
+            "name": "Bebidas",
+            "hasMenuItem": [
+              {
+                "@type": "MenuItem",
+                "name": "Pepsi Lata 354ml",
+                "description": "Gaseosa cola en lata de 354ml, servida bien fría.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "3000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Pepsi Black Lata 354ml",
+                "description": "Gaseosa cola sin azúcar, máximo sabor, lata de 354ml bien fría.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "3000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "7up Lata 354ml",
+                "description": "Gaseosa lima-limón en lata de 354ml, refrescante y bien fría.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "3000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Agua Mineral Pureza Vital 500ml",
+                "description": "Agua mineral natural sin gas en botella de 500ml.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "3000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Agua Eco de los Andes con Gas 500ml",
+                "description": "Agua de alta montaña con gas en botella de 500ml.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "3000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Cerveza Quilmes Tirada",
+                "description": "Cerveza Quilmes tirada bien helada.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "5000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Cerveza Corona 0% Porrón 330cc",
+                "description": "Cerveza Corona Cero 0.0% sin alcohol en porrón de 330cc, bien helada.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "5000",
+                  "priceCurrency": "ARS"
+                }
+              },
+              {
+                "@type": "MenuItem",
+                "name": "Cerveza Michelob Ultra Lata 473cc",
+                "description": "Cerveza Michelob Ultra liviana y refrescante en lata de 473cc, bien helada.",
+                "offers": {
+                  "@type": "Offer",
+                  "price": "5000",
+                  "priceCurrency": "ARS"
+                }
+              }
+            ]
           }
         ]
       },
-      {
-        "@type": "FAQPage",
-        "@id": "https://cope-madero-takeaway.vercel.app/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Tienen mesas para sentarse o es solo take away?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Trabajamos en formato ágil de mostrador con mesas al aire libre en terraza frente al Dique 4 (sin reservas ni servicio a la mesa). También podés pedir para llevar (take away) o con envío a domicilio por PedidosYa."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Dónde queda Cope Burgers Puerto Madero y cuáles son los horarios?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Estamos en Macacha Güemes 260 (esquina Pierina Dealessi), Dique 4, Puerto Madero, CABA. Abrimos todos los días (lunes a domingos) de 12:00 a 23:30 hs, tanto para almuerzo como para cena."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo hago un pedido para retirar o con delivery?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Podés consultar toda la carta digital acá, acercarte directo al mostrador en Macacha Güemes 260 para retiro rápido (take away), escribirnos por WhatsApp al 11 7355-8077 o pedir con envío a domicilio a través de PedidosYa."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué medios de pago aceptan?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Aceptamos tarjetas de crédito y débito, pagos sin contacto (NFC), Mercado Pago, transferencia bancaria y efectivo en el local."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Tienen promos de almuerzo o Happy Hour de cerveza?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. De lunes a viernes de 12:00 a 18:00 hs tenemos Promo Almuerzo (Cheeseburger + Papas Fritas a $10.900) y de lunes a viernes de 18:00 a 20:00 hs Promo After Office (2 Cervezas Quilmes + Papas Fritas a $10.000), válidas en el local o para take away."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Tienen opciones vegetarianas o veganas?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. Podés pedir cualquier hamburguesa de la carta en opción 100% plant-based reemplazando la carne por medallón NotBurger (NotCo) y pan vegano artesanal sin costo adicional."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Se puede ir con mascotas (pet friendly)?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí, somos pet friendly. Podés acercarte con tu perro a nuestro espacio al aire libre en Macacha Güemes 260 sin ningún problema."
-            }
+      "image": [
+        "https://cope-madero-takeaway.vercel.app/img/cope-brand-digital.png",
+        "https://cope-madero-takeaway.vercel.app/img/logo.jpg",
+        "https://cope-madero-takeaway.vercel.app/img/promo-cheeseburger-papas.jpeg"
+      ],
+      "telephone": "+54-11-7355-8077",
+      "priceRange": "$$",
+      "currenciesAccepted": "ARS",
+      "paymentAccepted": "Efectivo, Tarjeta de Crédito, Tarjeta de Débito, Mercado Pago, NFC, Transferencia",
+      "servesCuisine": [
+        "Hamburguesas",
+        "Americana",
+        "Comida rápida",
+        "Opciones veganas",
+        "Cerveza"
+      ],
+      "acceptsReservations": false,
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Macacha Güemes 260",
+        "addressLocality": "Puerto Madero, Ciudad Autónoma de Buenos Aires",
+        "addressRegion": "CABA",
+        "postalCode": "C1107ABC",
+        "addressCountry": "AR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -34.6049118,
+        "longitude": -58.3647468
+      },
+      "hasMap": "https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky",
+      "sameAs": [
+        "https://www.instagram.com/cope_burgers/",
+        "https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky"
+      ],
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "12:00",
+          "closes": "23:30"
+        }
+      ],
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Asientos al aire libre",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Pet friendly",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Opciones 100% veganas (NotBurger)",
+          "value": true
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://cope-madero-takeaway.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Tienen mesas para sentarse o es solo take away?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trabajamos en formato ágil de mostrador con mesas al aire libre en terraza frente al Dique 4 (sin reservas ni servicio a la mesa). También podés pedir para llevar (take away) o con envío a domicilio por PedidosYa."
           }
-        ]
-      }
-    ]
-  }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Dónde queda Cope Burgers Puerto Madero y cuáles son los horarios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Estamos en Macacha Güemes 260 (esquina Pierina Dealessi), Dique 4, Puerto Madero, CABA. Abrimos todos los días (lunes a domingos) de 12:00 a 23:30 hs, tanto para almuerzo como para cena."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo hago un pedido para retirar o con delivery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Podés consultar toda la carta digital acá, acercarte directo al mostrador en Macacha Güemes 260 para retiro rápido (take away), escribirnos por WhatsApp al 11 7355-8077 o pedir con envío a domicilio a través de PedidosYa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué medios de pago aceptan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aceptamos tarjetas de crédito y débito, pagos sin contacto (NFC), Mercado Pago, transferencia bancaria y efectivo en el local."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tienen promos de almuerzo o Happy Hour de cerveza?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. De lunes a viernes de 12:00 a 18:00 hs tenemos Promo Almuerzo (Cheeseburger + Papas Fritas a $10.900) y de lunes a viernes de 18:00 a 20:00 hs Promo After Office (2 Cervezas Quilmes + Papas Fritas a $10.000), válidas en el local o para take away."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tienen opciones vegetarianas o veganas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Podés pedir cualquier hamburguesa de la carta en opción 100% plant-based reemplazando la carne por medallón NotBurger (NotCo) y pan vegano artesanal sin costo adicional."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede ir con mascotas (pet friendly)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, somos pet friendly. Podés acercarte con tu perro a nuestro espacio al aire libre en Macacha Güemes 260 sin ningún problema."
+          }
+        }
+      ]
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -192,11 +507,11 @@
     <div class="header-utility-strip">
       <div class="header-utility-inner">
         <div class="utility-left">
-          <a id="storeAddressLink" class="header-location-link" href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero+Cerveza+y+Hamburguesas/@-34.6049331,-58.3656348,200m/data=!3m1!1e3!4m14!1m7!3m6!1s0x95a3352e601809d3:0x8fcad99007320922!2sMacacha+G%C3%BCemes+260,+C1107+Cdad.+Aut%C3%B3noma+de+Buenos+Aires!3b1!8m2!3d-34.6049993!4d-58.364602!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky?entry=ttu" target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps">
+          <a id="storeAddressLink" class="header-location-link" href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky" target="_blank" rel="noopener noreferrer" title="Ver ubicación en Google Maps">
             <span class="location-pin" aria-hidden="true">📍</span>
             <span id="storeAddress">Macacha Güemes 260 · Puerto Madero</span>
           </a>
-          <span class="utility-rating" aria-label="Calificación 4.8 estrellas">⭐ <strong class="rating-val">4.8</strong></span>
+          <span class="utility-rating" aria-label="Calificación 4.9 estrellas">⭐ <strong class="rating-val">4.9</strong></span>
         </div>
 
         <div class="utility-right">
@@ -235,7 +550,7 @@
         <div class="hero-copy-col">
           <div class="hero-top-badges">
             <div class="hero-logo-emblem">
-              <img src="./img/cope-brand-digital.png" alt="Cope Burgers · Estilo Americano" class="brand-bag-logo-img" />
+              <img src="./img/cope-brand-digital.png" alt="Cope Burgers · Estilo Americano" class="brand-bag-logo-img" width="800" height="455" />
             </div>
             <div id="storeStatusBadge" class="status-badge open header-status-pill">
               <span class="status-dot"></span>
@@ -269,7 +584,7 @@
         <div class="hero-visual-col">
           <button type="button" class="hero-showcase-card" onclick="window.copeQuickOpenProduct('doble-cheese-bacon')" aria-label="Ver detalle de Cheese & Bacon Doble">
             <div class="hero-showcase-img-wrap">
-              <img src="./img/cheesebacon-doble.jpeg" alt="Cheese & Bacon Doble Cope Burgers" class="hero-showcase-img" />
+              <img src="./img/cheesebacon-doble.webp" alt="Cheese & Bacon Doble Cope Burgers" class="hero-showcase-img" width="800" height="800" />
               <span id="heroFeaturedTag" class="hero-float-badge hero-float-top">🔥 Favorita de la Casa</span>
               <div id="heroFeaturedCaption" class="hero-float-badge hero-float-bottom">
                 <span class="hero-cap-name">Cheese &amp; Bacon Doble</span>
@@ -304,7 +619,46 @@
       </div>
 
       <nav id="categoriesNav" class="categories-scroll" aria-label="Categorías del menú">
-        <!-- Renderizado dinámicamente con JavaScript -->
+        <button type="button" class="category-pill active" data-category="todas">
+          <span class="category-icon">✨</span>
+          <span class="category-label">Todo el Menú</span>
+          <span class="category-count">26</span>
+        </button>
+        <button type="button" class="category-pill" data-category="promos">
+          <span class="category-icon">⚡</span>
+          <span class="category-label">Promociones 🔥</span>
+          <span class="category-count">2</span>
+        </button>
+        <button type="button" class="category-pill" data-category="simples">
+          <span class="category-icon">🍔</span>
+          <span class="category-label">Burgers Simples</span>
+          <span class="category-count">4</span>
+        </button>
+        <button type="button" class="category-pill" data-category="dobles">
+          <span class="category-icon">🍔🍔</span>
+          <span class="category-label">Burgers Dobles</span>
+          <span class="category-count">4</span>
+        </button>
+        <button type="button" class="category-pill" data-category="combos">
+          <span class="category-icon">🍟🥤</span>
+          <span class="category-label">Combos con Bebida</span>
+          <span class="category-count">5</span>
+        </button>
+        <button type="button" class="category-pill" data-category="veggie">
+          <span class="category-icon">🌱</span>
+          <span class="category-label">Not Burger 🌱</span>
+          <span class="category-count">13</span>
+        </button>
+        <button type="button" class="category-pill" data-category="acompanamientos">
+          <span class="category-icon">🍟</span>
+          <span class="category-label">Papas y Nuggets</span>
+          <span class="category-count">3</span>
+        </button>
+        <button type="button" class="category-pill" data-category="bebidas">
+          <span class="category-icon">🥤</span>
+          <span class="category-label">Bebidas</span>
+          <span class="category-count">8</span>
+        </button>
       </nav>
     </div>
   </section>
@@ -336,7 +690,7 @@
           </div>
         </div>
         <div class="promo-spotlight-visual">
-          <img src="./img/promo-cheeseburger-papas.jpeg" alt="Promo Cheeseburger + Papas Fritas Cope" class="promo-spotlight-img" />
+          <img src="./img/promo-cheeseburger-papas.webp" alt="Promo Cheeseburger + Papas Fritas Cope" class="promo-spotlight-img" width="800" height="800" />
           <span class="promo-save-pill" id="spotlightLunchPill">🍔 Burger + Papas</span>
         </div>
       </article>
@@ -360,7 +714,7 @@
           </div>
         </div>
         <div class="promo-spotlight-visual">
-          <img src="./img/promo-cervezas-papas.jpeg" alt="Promo 2 Cervezas + Papas Fritas Cope" class="promo-spotlight-img" />
+          <img src="./img/promo-cervezas-papas.webp" alt="Promo 2 Cervezas + Papas Fritas Cope" class="promo-spotlight-img" width="800" height="800" />
           <span class="promo-save-pill beer" id="spotlightAfterPill">🍻 2 Cervezas + Papas</span>
         </div>
       </article>
@@ -369,7 +723,7 @@
     <button type="button" class="veggie-callout-banner" onclick="window.copeSelectCategory('veggie')">
       <div class="veggie-callout-left">
         <div class="veggie-logo-badge">
-          <img src="./img/notco-logo.svg" alt="NotCo" class="veggie-notco-img" />
+          <img src="./img/notco-logo.svg" alt="NotCo" class="veggie-notco-img" width="50" height="45" />
         </div>
         <div class="veggie-callout-copy">
           <div id="veggieBannerTitle" class="veggie-callout-title">100% Plant-Based sin cargo extra</div>
@@ -379,8 +733,505 @@
       <span id="veggieBannerCta" class="veggie-callout-cta">Ver NotBurger 🌱</span>
     </button>
 
-    <div id="productsGrid" class="products-grid">
-      <!-- Tarjetas de menú renderizadas por app.js -->
+    <div id="productsGrid" class="products-grid is-grouped">
+        <section class="menu-category-group" data-group="promos">
+          <div class="category-group-header">
+            <span class="category-group-icon" aria-hidden="true">⚡</span>
+            <h2 class="category-group-title">Promociones 🔥</h2>
+            <span class="category-group-count">2</span>
+            <span class="category-group-rule" aria-hidden="true"></span>
+          </div>
+          <div class="products-grid">
+            <article class="product-card is-promo-card" style="--stagger-i:0" data-product-id="promo-almuerzo-cheeseburger-papas">
+              <div class="card-image-wrap">
+                <img src="./img/promo-cheeseburger-papas.webp" alt="Promo Almuerzo: Cheeseburger + Papas" class="card-img" width="800" height="800" loading="lazy" />
+          <span class="card-badge">⚡ Promo Lu a Vi · 12 a 18 hs · Local o Take Away · $10.900</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Promo Almuerzo: Cheeseburger + Papas</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-promo">⏰ Lu a Vi · 12 a 18 hs · Local / Take Away</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Cheese Burger Simple (110g de carne vacuna seleccionada) con cheddar americano fundido y mayo de la casa en pan de papa tostado con manteca + Porción de Papas Fritas Cope doradas y crujientes. 📍 Exclusivo para consumo en el local o retiro por Take Away (Lunes a Viernes de 12:00 a 18:00 hs).</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$10.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card is-promo-card" style="--stagger-i:1" data-product-id="promo-after-office-cervezas-papas">
+              <div class="card-image-wrap">
+                <img src="./img/promo-cervezas-papas.webp" alt="Promo After Office: 2 Cervezas + Papas Fritas" class="card-img" width="800" height="800" loading="lazy" />
+          <span class="card-badge">🍻 After Office · Lu a Vi 18 a 20 hs · Local o Take Away · $10.000</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Promo After Office: 2 Cervezas + Papas Fritas</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-promo">⏰ Lu a Vi · 18 a 20 hs · Local / Take Away</span></div>
+                <p class="card-desc">2 Cervezas Quilmes heladas (tirada/lata) bien refrescantes + Porción de Papas Fritas Cope doradas al estilo americano con sal marina para compartir. 📍 Exclusivo para consumo en el local o retiro por Take Away (Lunes a Viernes de 18:00 a 20:00 hs).</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$10.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="menu-category-group" data-group="simples">
+          <div class="category-group-header">
+            <span class="category-group-icon" aria-hidden="true">🍔</span>
+            <h2 class="category-group-title">Burgers Simples</h2>
+            <span class="category-group-count">4</span>
+            <span class="category-group-rule" aria-hidden="true"></span>
+          </div>
+          <div class="products-grid">
+            <article class="product-card" style="--stagger-i:0" data-product-id="simple-cheese-burger">
+              <div class="card-image-wrap">
+                <img src="./img/cheeseburger.jpeg" alt="Cheese Burger Simple" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">1 Medallón</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cheese Burger Simple</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩 110g Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Carne vacuna seleccionada (110g), cheddar americano fundido y mayo de la casa en pan de papa tostado con manteca.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$9.500</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:1" data-product-id="simple-cheese-bacon">
+              <div class="card-image-wrap">
+                <img src="./img/cheesebacon-simple.jpeg" alt="Cheese &amp; Bacon Simple" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">1 Medallón · Favorita 🔥</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cheese &amp; Bacon Simple</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩 110g Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-bacon">🥓 Bacon Crispy</span></div>
+                <p class="card-desc">Carne vacuna seleccionada (110g), cheddar americano, bacon crocante ahumado y cebolla crispy en pan de papa.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$9.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:2" data-product-id="simple-clasica">
+              <div class="card-image-wrap">
+                <img src="./img/clasica-simple.jpeg" alt="Clásica Simple" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">1 Medallón · Fresca</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Clásica Simple</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩 110g Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Carne vacuna seleccionada (110g), cheddar, rodajas de tomate fresco, lechuga capuchina y la auténtica Salsa Cope.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$9.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:3" data-product-id="simple-gran-cope">
+              <div class="card-image-wrap">
+                <img src="./img/grancope-simple.jpeg" alt="Gran Cope Simple" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">1 Medallón · Especial ⭐</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Gran Cope Simple</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩 110g Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Carne vacuna seleccionada (110g), cheddar americano, cebolla picada, lechuga, pepinillos agridulces y salsa Thousand Island.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$9.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="menu-category-group" data-group="dobles">
+          <div class="category-group-header">
+            <span class="category-group-icon" aria-hidden="true">🍔🍔</span>
+            <h2 class="category-group-title">Burgers Dobles</h2>
+            <span class="category-group-count">4</span>
+            <span class="category-group-rule" aria-hidden="true"></span>
+          </div>
+          <div class="products-grid">
+            <article class="product-card" style="--stagger-i:0" data-product-id="doble-cheese-burger">
+              <div class="card-image-wrap">
+                <img src="./img/cheeseburger-doble.jpeg" alt="Cheese Burger Doble" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">2 Medallones</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cheese Burger Doble</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩🥩 220g Doble Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Doble carne vacuna seleccionada (220g), doble cheddar americano fundido y mayo de la casa en pan de papa.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$13.500</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:1" data-product-id="doble-cheese-bacon">
+              <div class="card-image-wrap">
+                <img src="./img/cheesebacon-doble.webp" alt="Cheese &amp; Bacon Doble" class="card-img" width="800" height="800" loading="lazy" />
+          <span class="card-badge">2 Medallones · Más Pedida 🔥</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cheese &amp; Bacon Doble</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩🥩 220g Doble Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-bacon">🥓 Bacon Crispy</span></div>
+                <p class="card-desc">Doble carne vacuna seleccionada (220g), doble cheddar americano, abundante bacon crocante ahumado y cebolla crispy.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$13.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:2" data-product-id="doble-clasica">
+              <div class="card-image-wrap">
+                <img src="./img/clasica-doble.jpeg" alt="Clásica Doble" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">2 Medallones · Fresca</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Clásica Doble</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩🥩 220g Doble Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Doble carne vacuna seleccionada (220g), doble cheddar, rodajas de tomate fresco, lechuga crujiente y Salsa Cope.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$13.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:3" data-product-id="doble-gran-cope">
+              <div class="card-image-wrap">
+                <img src="./img/grancope-doble.jpeg" alt="Gran Cope Doble" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">2 Medallones · Especial de la Casa ⭐</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Gran Cope Doble</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-meat">🥩🥩 220g Doble Carne</span><span class="card-tag tag-cheese">🧀 Cheddar</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Doble carne vacuna seleccionada (220g), doble cheddar, cebolla picada, lechuga, pepinillos encurtidos y Thousand Island.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$13.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="menu-category-group" data-group="combos">
+          <div class="category-group-header">
+            <span class="category-group-icon" aria-hidden="true">🍟🥤</span>
+            <h2 class="category-group-title">Combos con Bebida</h2>
+            <span class="category-group-count">5</span>
+            <span class="category-group-rule" aria-hidden="true"></span>
+          </div>
+          <div class="products-grid">
+            <article class="product-card" style="--stagger-i:0" data-product-id="combo-cheese-burger">
+              <div class="card-image-wrap">
+                <img src="./img/cheeseburger.jpeg" alt="Combo Cheese Burger" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">Combo Simple 🍟🥤</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Combo Cheese Burger</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-combo">🍟 Con Papas</span><span class="card-tag tag-combo">🥤 Con Bebida</span><span class="card-tag tag-cheese">🧀 Cheddar</span></div>
+                <p class="card-desc">Cheese Burger Simple (110g) + Porción de Papas Fritas Cope + Bebida sin alcohol a elección (Pepsi, 7up o Agua). Podés sumar Extra Carne.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$16.500</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:1" data-product-id="combo-cheese-bacon">
+              <div class="card-image-wrap">
+                <img src="./img/cheesebacon-simple.jpeg" alt="Combo Cheese &amp; Bacon" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">Combo Favorito 🔥🍟</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Combo Cheese &amp; Bacon</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-combo">🍟 Con Papas</span><span class="card-tag tag-combo">🥤 Con Bebida</span><span class="card-tag tag-cheese">🧀 Cheddar</span></div>
+                <p class="card-desc">Cheese &amp; Bacon Simple (110g) + Porción de Papas Fritas Cope + Bebida sin alcohol a elección. Podés sumar Extra Carne.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$16.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:2" data-product-id="combo-clasica">
+              <div class="card-image-wrap">
+                <img src="./img/clasica-simple.jpeg" alt="Combo Clásica" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">Combo Fresco 🍟🥤</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Combo Clásica</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-combo">🍟 Con Papas</span><span class="card-tag tag-combo">🥤 Con Bebida</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Clásica Simple (110g) + Porción de Papas Fritas Cope + Bebida sin alcohol a elección. Podés sumar Extra Carne.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$16.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:3" data-product-id="combo-gran-cope">
+              <div class="card-image-wrap">
+                <img src="./img/grancope-simple.jpeg" alt="Combo Gran Cope" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">Combo Especial ⭐🍟</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Combo Gran Cope</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-combo">🍟 Con Papas</span><span class="card-tag tag-combo">🥤 Con Bebida</span><span class="card-tag tag-veggie">🌱 NotCo</span></div>
+                <p class="card-desc">Gran Cope Simple (110g) + Porción de Papas Fritas Cope + Bebida a elección. Podés sumar Extra Carne.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$16.900</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:4" data-product-id="sampler-cope">
+              <div class="card-image-wrap">
+                <img src="./img/sampler-cope.jpeg" alt="Sampler Cope (3 Burgers + Papas + Bebida)" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">Para Compartir (3 Burgers) 👥</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Sampler Cope (3 Burgers + Papas + Bebida)</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-combo">🍟 Con Papas</span><span class="card-tag tag-combo">🥤 Con Bebida</span><span class="card-tag tag-bacon">🥓 Bacon Crispy</span></div>
+                <p class="card-desc">1 Cheese Burger + 1 Cheese &amp; Bacon + 1 Clásica + 1 Porción de Papas Fritas + 1 Bebida sin alcohol a elección.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$32.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="menu-category-group" data-group="acompanamientos">
+          <div class="category-group-header">
+            <span class="category-group-icon" aria-hidden="true">🍟</span>
+            <h2 class="category-group-title">Papas y Nuggets</h2>
+            <span class="category-group-count">3</span>
+            <span class="category-group-rule" aria-hidden="true"></span>
+          </div>
+          <div class="products-grid">
+            <article class="product-card" style="--stagger-i:0" data-product-id="papas-fritas">
+              <div class="card-image-wrap">
+                <img src="./img/papas-fritas.jpeg" alt="Papas Fritas Cope" class="card-img" width="1280" height="1280" loading="lazy" />
+          <span class="card-badge">Crujientes 🍟</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Papas Fritas Cope</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-fries">🍟 Crujientes</span></div>
+                <p class="card-desc">Porción generosa de papas fritas bastón crujientes, doradas en su punto justo al estilo americano con sal marina.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$5.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:1" data-product-id="nuggets-10">
+              <div class="card-image-wrap">
+                <img src="./img/nuggets-cope.jpg" alt="Nuggets x 10 un." class="card-img" width="1024" height="1024" loading="lazy" />
+          <span class="card-badge">10 Unidades · Tempura 🍗</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Nuggets x 10 un.</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-fries">🍟 Crujientes</span></div>
+                <p class="card-desc">10 nuggets de pollo rebozados en tempura, dorados y súper crocantes en nuestra bolsita Cope.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$11.500</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:2" data-product-id="nuggets-10-papas">
+              <div class="card-image-wrap">
+                <img src="./img/nuggets-papas-cope.jpg" alt="Nuggets x 10 un. + Papas Fritas" class="card-img" width="1024" height="768" loading="lazy" />
+          <span class="card-badge">10 un. Tempura + Papas 🍗🍟</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Nuggets x 10 un. + Papas Fritas</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-fries">🍟 Crujientes</span></div>
+                <p class="card-desc">10 nuggets de pollo rebozados en tempura, dorados y súper crocantes, acompañados con una porción de Papas Fritas Cope.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$15.500</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="menu-category-group" data-group="bebidas">
+          <div class="category-group-header">
+            <span class="category-group-icon" aria-hidden="true">🥤</span>
+            <h2 class="category-group-title">Bebidas</h2>
+            <span class="category-group-count">8</span>
+            <span class="category-group-rule" aria-hidden="true"></span>
+          </div>
+          <div class="products-grid">
+            <article class="product-card" style="--stagger-i:0" data-product-id="pepsi-lata">
+              <div class="card-image-wrap">
+                <img src="./img/pepsi-lata.jpg" alt="Pepsi Lata 354ml" class="card-img" width="650" height="650" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Pepsi Lata 354ml</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Gaseosa cola en lata de 354ml, servida bien fría.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$3.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:1" data-product-id="pepsi-black-lata">
+              <div class="card-image-wrap">
+                <img src="./img/pepsi-black.webp" alt="Pepsi Black Lata 354ml" class="card-img" width="800" height="800" loading="lazy" />
+          <span class="card-badge">Sin Azúcar</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Pepsi Black Lata 354ml</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Gaseosa cola sin azúcar, máximo sabor, lata de 354ml bien fría.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$3.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:2" data-product-id="7up-lata">
+              <div class="card-image-wrap">
+                <img src="./img/7up.webp" alt="7up Lata 354ml" class="card-img" width="320" height="320" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">7up Lata 354ml</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Gaseosa lima-limón en lata de 354ml, refrescante y bien fría.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$3.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:3" data-product-id="agua-mineral">
+              <div class="card-image-wrap">
+                <img src="./img/agua-mineral.jpg" alt="Agua Mineral Pureza Vital 500ml" class="card-img" width="1000" height="1000" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Agua Mineral Pureza Vital 500ml</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Agua mineral natural sin gas en botella de 500ml.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$3.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:4" data-product-id="agua-con-gas">
+              <div class="card-image-wrap">
+                <img src="./img/agua-con-gas.webp" alt="Agua Eco de los Andes con Gas 500ml" class="card-img" width="1000" height="1000" loading="lazy" />
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Agua Eco de los Andes con Gas 500ml</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Agua de alta montaña con gas en botella de 500ml.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$3.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:5" data-product-id="cerveza-quilmes-tirada">
+              <div class="card-image-wrap">
+                <img src="./img/quilmes-tirada.webp" alt="Cerveza Quilmes Tirada" class="card-img" width="502" height="362" loading="lazy" />
+          <span class="card-badge">🍻 Tirada</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cerveza Quilmes Tirada</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Cerveza Quilmes tirada bien helada.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$5.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:6" data-product-id="corona-cero-330">
+              <div class="card-image-wrap">
+                <img src="./img/corona-cero-330.webp" alt="Cerveza Corona 0% Porrón 330cc" class="card-img" width="800" height="800" loading="lazy" />
+          <span class="card-badge">0.0% Sin Alcohol 🍺</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cerveza Corona 0% Porrón 330cc</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Cerveza Corona Cero 0.0% sin alcohol en porrón de 330cc, bien helada.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$5.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+            <article class="product-card" style="--stagger-i:7" data-product-id="michelob-lata-473">
+              <div class="card-image-wrap">
+                <img src="./img/michelob-lata-473.webp" alt="Cerveza Michelob Ultra Lata 473cc" class="card-img" width="800" height="800" loading="lazy" />
+          <span class="card-badge">Lata 473cc 🍺</span>
+              </div>
+              <div class="card-body">
+                <div class="card-title-row">
+                  <h3 class="card-title">Cerveza Michelob Ultra Lata 473cc</h3>
+                </div>
+          <div class="card-tags"><span class="card-tag tag-drink">🧊 Bien Fría</span></div>
+                <p class="card-desc">Cerveza Michelob Ultra liviana y refrescante en lata de 473cc, bien helada.</p>
+                <div class="card-footer">
+                  <div class="card-price"><span class="price-value">$5.000</span></div>
+                  <span class="card-detail-chip">Ver detalle <span class="card-detail-arrow" aria-hidden="true">→</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
     </div>
 
     <!-- Estado vacío si la búsqueda no arroja resultados -->
@@ -469,12 +1320,12 @@
     <div class="cope-packaging-stripes" aria-hidden="true"></div>
     <div class="footer-container">
       <div class="footer-brand">
-        <img src="./img/cope-brand-digital.png" alt="Cope Burgers · Estilo Americano" class="footer-brand-img" />
+        <img src="./img/cope-brand-digital.png" alt="Cope Burgers · Estilo Americano" class="footer-brand-img" width="800" height="455" />
         <h3 class="footer-title sr-only">COPE BURGERS®</h3>
         <p class="footer-slogan">PUERTO MADERO · DIQUE 4</p>
       </div>
       <div class="footer-links">
-        <a href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero+Cerveza+y+Hamburguesas/@-34.6049331,-58.3656348,200m/data=!3m1!1e3!4m14!1m7!3m6!1s0x95a3352e601809d3:0x8fcad99007320922!2sMacacha+G%C3%BCemes+260,+C1107+Cdad.+Aut%C3%B3noma+de+Buenos+Aires!3b1!8m2!3d-34.6049993!4d-58.364602!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky?entry=ttu" target="_blank" rel="noopener noreferrer" class="footer-link">
+        <a href="https://www.google.com/maps/place/Cope+Burgers+Puerto+Madero/@-34.6049118,-58.3647468,17z/data=!3m1!4b1!4m6!3m5!1s0x95a335b3d6abf36d:0xd054bc12d50e6384!8m2!3d-34.6049118!4d-58.3647468!16s%2Fg%2F11p2tcj8ky" target="_blank" rel="noopener noreferrer" class="footer-link">
           📍 Macacha Güemes 260
         </a>
         <a href="https://www.instagram.com/cope_burgers/" target="_blank" rel="noopener noreferrer" class="footer-link">
@@ -483,81 +1334,14 @@
         <a href="https://wa.me/5491173558077?text=%C2%A1Hola%20Cope%20Burgers%20Puerto%20Madero!%20Les%20quer%C3%ADa%20hacer%20una%20consulta%3A" target="_blank" rel="noopener noreferrer" class="footer-link">
           💬 WhatsApp
         </a>
+        <a href="tel:+541173558077" class="footer-link">📞 011 7355-8077</a>
         <span class="footer-schedule">🕒 Todos los días 12:00 a 23:30 hs</span>
-        <a href="./contabilidad.html" class="footer-link" title="Acceso al sistema de contabilidad y cajas">
-          📊 Contabilidad
-        </a>
       </div>
       <div class="footer-copy">
         <p>© 2026 Cope Burgers Puerto Madero</p>
       </div>
     </div>
   </footer>
-
-  <!-- =======================================================================
-       BARRA INFERIOR FLOTANTE (BOTTOM STICKY BAR)
-       ======================================================================= -->
-  <div id="bottomCartBar" class="bottom-cart-bar hidden">
-    <div class="bottom-cart-container">
-      <button id="btnOpenCart" type="button" class="btn-cart-floating">
-        <div class="cart-floating-left">
-          <span>🛍️</span>
-          <span id="bottomCartLabel">Ver Pedido</span>
-          <span id="bottomCartCount" class="cart-icon-badge">0 ítems</span>
-        </div>
-        <div id="bottomCartTotal" class="cart-floating-total tabular">$0</div>
-      </button>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       DRAWER / MODAL DEL CARRITO DE COMPRAS
-       ======================================================================= -->
-  <div id="cartDrawerBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="cartDrawerTitle">Tu Pedido Take Away</h3>
-        <button id="btnCloseCart" type="button" class="btn-close-modal" aria-label="Cerrar carrito">✕</button>
-      </div>
-
-      <div class="modal-scrollable-body">
-        <div id="cartEmptyNotice" class="empty-state hidden" style="padding:30px 10px;">
-          <div class="empty-state-icon">🛒</div>
-          <h3>Tu carrito está vacío</h3>
-          <p>Elegí tus burgers o bebidas para empezar.</p>
-        </div>
-
-        <div id="cartItemsList" class="cart-items-list">
-          <!-- Items del carrito -->
-        </div>
-
-        <div id="cartSummaryBox" class="cart-summary-box">
-          <div class="summary-line">
-            <span>Subtotal productos</span>
-            <span id="cartSubtotalText" class="tabular">$0</span>
-          </div>
-          <div class="summary-line">
-            <span>Retiro en local</span>
-            <span style="color:#16a34a; font-weight:700;">Gratis</span>
-          </div>
-          <div class="summary-line total-line">
-            <span>Total a pagar</span>
-            <span id="cartTotalText" class="tabular">$0</span>
-          </div>
-
-          <div style="text-align:right;">
-            <button id="btnClearCart" type="button" class="btn-danger-text">Vaciar pedido</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="modal-footer">
-        <button id="btnGoToCheckout" type="button" class="btn btn-lg btn-primary btn-block">
-          Definir horario y pedir →
-        </button>
-      </div>
-    </div>
-  </div>
 
   <!-- =======================================================================
        MODAL DE PERSONALIZACIÓN DE PRODUCTO (SIMPLE / DOBLE / VEGGIE / BEBIDA)
@@ -571,7 +1355,7 @@
 
       <div class="modal-scrollable-body">
         <div class="product-modal-image-wrap">
-          <img id="modalProductImg" src="" alt="Producto" />
+          <img id="modalProductImg" src="./img/logo.jpg" alt="Producto" width="447" height="447" />
           <span id="modalProductBadge" class="card-badge hidden">Badge</span>
         </div>
 
@@ -657,195 +1441,9 @@
 
       <div class="modal-footer">
         <button id="btnModalAddCart" type="button" class="btn btn-lg btn-primary btn-block" disabled style="opacity:0.6; cursor:not-allowed;">
-          <span id="btnModalAddCartLabel">Próximamente podrás pedir aquí</span>
+          <span id="btnModalAddCartLabel">Consultar por WhatsApp</span>
           <span id="modalAddCartPrice" class="tabular hidden" style="display:none;">$0</span>
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       MODAL DE CHECKOUT: HORARIO DE RETIRO Y CONFIRMACIÓN WHATSAPP
-       ======================================================================= -->
-  <div id="checkoutModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <h3 id="checkoutModalTitle">Confirmar Pedido</h3>
-        <button id="btnCloseCheckout" type="button" class="btn-close-modal" aria-label="Cerrar">✕</button>
-      </div>
-
-      <form id="checkoutForm" class="modal-scrollable-body" novalidate>
-        <!-- Modalidad: Take Away vs Delivery -->
-        <div class="form-group">
-          <label class="form-label" style="font-weight:800;">¿Cómo querés recibir tu pedido? *</label>
-          <div class="time-slot-radios">
-            <label class="time-radio-pill">
-              <input id="orderTypeTakeaway" type="radio" name="order_type" value="takeaway" checked />
-              <span>🛍️ Retiro en Local (Take Away)</span>
-            </label>
-            <label class="time-radio-pill">
-              <input id="orderTypeDelivery" type="radio" name="order_type" value="delivery" />
-              <span>🛵 Pedir Moto / Delivery</span>
-            </label>
-          </div>
-        </div>
-
-        <!-- Campos de Envío a Domicilio / Delivery en Moto -->
-        <div id="deliveryFieldsWrapper" class="hidden" style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:14px; margin-bottom:16px;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:10px;">
-            <span style="font-size:22px;">🛵</span>
-            <div>
-              <div style="font-size:13px; font-weight:800; color:#166534;">Envío en Moto / Delivery</div>
-              <div style="font-size:11px; color:#15803d;">Punto de retiro: Macacha Güemes 260, Puerto Madero</div>
-            </div>
-          </div>
-
-          <div class="form-group" style="margin-bottom:10px;">
-            <label for="deliveryAddress" class="form-label" style="color:#166534;">Dirección de entrega (Calle y Número) *</label>
-            <input id="deliveryAddress" type="text" class="form-input" placeholder="Ej: Juana Manso 1200, Alicia Moreau de Justo 800..." maxlength="80" />
-          </div>
-
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
-            <div>
-              <label for="deliveryApartment" class="form-label" style="color:#166534; font-size:12px;">Piso / Depto / Timbre</label>
-              <input id="deliveryApartment" type="text" class="form-input" placeholder="Ej: 4° B, Torre 2" maxlength="30" />
-            </div>
-            <div>
-              <label for="deliveryNeighborhood" class="form-label" style="color:#166534; font-size:12px;">Barrio / Zona CABA</label>
-              <select id="deliveryNeighborhood" class="select-custom" style="margin-bottom:0; font-size:13px; height:42px;">
-                <option value="puerto_madero">Puerto Madero</option>
-                <option value="san_telmo">San Telmo / Microcentro</option>
-                <option value="monserrat">Monserrat / San Nicolás</option>
-                <option value="retiro">Retiro / Recoleta</option>
-                <option value="constitucion">Constitución / Barracas</option>
-                <option value="palermo">Palermo / Almagro / Caballito</option>
-                <option value="otro">Otro barrio en CABA</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="uberQuoteBox" style="background:#ffffff; border:1px solid #86efac; border-radius:10px; padding:12px; display:flex; justify-content:space-between; align-items:center;">
-            <div>
-              <div style="font-size:11px; font-weight:800; color:#166534; text-transform:uppercase;">Tarifa de Envío en Moto:</div>
-              <div id="uberQuoteEta" style="font-size:12px; color:#64748b;">⏱️ Tiempo estimado: ~15-25 min</div>
-            </div>
-            <div id="uberQuotePrice" class="tabular" style="font-size:18px; font-weight:900; color:#166534;">$ 1.900</div>
-          </div>
-        </div>
-
-        <!-- Datos personales -->
-        <div class="form-group">
-          <label for="checkoutName" class="form-label">Nombre y Apellido *</label>
-          <input id="checkoutName" type="text" class="form-input" placeholder="Tu nombre para preparar el pedido" required maxlength="50" />
-        </div>
-
-        <div class="form-group">
-          <label for="checkoutPhone" class="form-label">Teléfono de contacto (WhatsApp) *</label>
-          <input id="checkoutPhone" type="tel" class="form-input" placeholder="Ej: 11 2345-6789" required maxlength="25" />
-        </div>
-
-        <!-- Horario de Retiro (visible solo si es Take Away) -->
-        <div id="pickupTimeGroup" class="form-group">
-          <label class="form-label">¿Cuándo querés retirar tu pedido? *</label>
-          <div class="time-slot-radios">
-            <label class="time-radio-pill">
-              <input id="pickupTimeAsap" type="radio" name="pickup_type" value="asap" checked />
-              <span>🔥 Lo antes posible (~15 min)</span>
-            </label>
-            <label class="time-radio-pill">
-              <input id="pickupTimeScheduled" type="radio" name="pickup_type" value="scheduled" />
-              <span>⏰ Programar horario hoy</span>
-            </label>
-          </div>
-
-          <div id="scheduledTimeWrapper" class="hidden" style="margin-top:10px;">
-            <label for="scheduledTimeSelect" class="form-label" style="font-size:12px; color:#64748b;">Seleccioná la hora exacta de retiro:</label>
-            <select id="scheduledTimeSelect" class="select-custom" style="margin-bottom:0;">
-              <!-- Franjas horarias generadas por app.js -->
-            </select>
-          </div>
-        </div>
-
-        <!-- Forma de Pago -->
-        <div class="form-group">
-          <label class="form-label">Forma de pago *</label>
-          <div id="paymentMethodsList" class="payment-methods-list">
-            <!-- Opciones de pago -->
-          </div>
-        </div>
-
-        <!-- Notas adicionales -->
-        <div class="form-group">
-          <label for="checkoutNotes" class="form-label">Notas adicionales para el local (opcional):</label>
-          <textarea id="checkoutNotes" class="form-textarea" placeholder="Ej: dejar en recepción, pedir servilletas extra, indicaciones..." maxlength="150"></textarea>
-        </div>
-
-        <!-- Previsualización del pedido -->
-        <div class="checkout-recap-box">
-          <div style="font-size:12px; font-weight:800; text-transform:uppercase; color:#0b3c6d; margin-bottom:8px;">
-            Resumen de tu pedido:
-          </div>
-          <div id="checkoutItemsPreview">
-            <!-- Items resumidos -->
-          </div>
-          <div id="checkoutShippingRow" class="hidden" style="display:flex; justify-content:space-between; font-size:13px; color:#166534; font-weight:800; margin-top:6px; padding-top:6px; border-top:1px dashed #cbd5e1;">
-            <span>🛵 Envío en Moto (Delivery):</span>
-            <span id="checkoutShippingText" class="tabular">$0</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-weight:900; font-size:15px; margin-top:8px; padding-top:8px; border-top:1px dashed #cbd5e1;">
-            <span>Total a pagar:</span>
-            <span id="checkoutTotalText" class="tabular" style="color:#0b3c6d;">$0</span>
-          </div>
-        </div>
-
-        <button id="btnSubmitOrder" type="submit" class="btn btn-lg btn-whatsapp btn-block">
-          <span>💬 Confirmar y Enviar Pedido →</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- =======================================================================
-       MODAL DE CONFIRMACIÓN / ÉXITO (WEB-A-WEB TICKET)
-       ======================================================================= -->
-  <div id="successModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-sheet">
-      <div class="modal-scrollable-body success-card">
-        <div class="success-icon-wrap">✓</div>
-        <div id="successOrderBadge" style="display:inline-block; background:#0047bb; color:#ffffff; font-weight:800; font-size:14px; padding:4px 14px; border-radius:9999px; margin-bottom:10px; font-family:'JetBrains Mono', monospace;">#COPE-0000</div>
-        <h2 id="successTitleText" class="success-title">¡Pedido confirmado en cocina!</h2>
-        <p id="successSubtitleText" class="success-subtitle">
-          Tu pedido ya ingresó a nuestra pantalla de preparación en <strong>Cope Burgers Puerto Madero</strong>.
-        </p>
-
-        <div class="success-details-box">
-          <div>👤 <strong>Cliente:</strong> <span id="successCustomerName">—</span></div>
-          <div>🛵 <strong>Modalidad:</strong> <span id="successDeliveryType">Take Away</span></div>
-          <div>⏰ <strong>Tiempo estimado:</strong> <span id="successPickupTime">—</span></div>
-          <div>📍 <strong>Ubicación:</strong> <span id="successLocationText">Macacha Güemes 260, Puerto Madero</span></div>
-          <div>💰 <strong>Total:</strong> <span id="successTotalText" class="tabular" style="color:#0047bb; font-weight:800;">$0</span></div>
-        </div>
-
-        <!-- Caja de Pago por Transferencia (si aplica) -->
-        <div id="successTransferBox" class="success-transfer-box" style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:12px; padding:12px 14px; margin-bottom:16px; text-align:left;">
-          <div style="font-size:12px; font-weight:700; color:#475569; text-transform:uppercase; margin-bottom:4px;">💳 Datos para Transferir:</div>
-          <div style="display:flex; align-items:center; justify-content:space-between; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; padding:8px 12px; margin-bottom:6px;">
-            <span style="font-family:monospace; font-weight:800; color:#0047bb; font-size:14px;" id="successAliasText">copemadero.mp</span>
-            <button type="button" id="btnCopyAlias" style="background:#0047bb; color:#ffffff; border:none; border-radius:6px; padding:4px 10px; font-size:12px; font-weight:700; cursor:pointer;">
-              📋 Copiar
-            </button>
-          </div>
-          <div style="font-size:12px; color:#64748b;">Mercado Pago · Verificamos tu transferencia automáticamente en Caja, no hace falta enviar comprobante.</div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:10px;">
-          <button id="btnReopenWhatsApp" type="button" class="btn btn-whatsapp btn-block" style="display:none;">
-            <span>💬 Consultar por WhatsApp (Opcional)</span>
-          </button>
-          <button id="btnNewOrder" type="button" class="btn btn-primary btn-block" style="padding:12px;">
-            Hacer otro pedido
-          </button>
-        </div>
       </div>
     </div>
   </div>
@@ -872,6 +1470,7 @@
   <script src="./js/products.js"></script>
   <script src="./js/i18n.js"></script>
   <script src="./js/cart.js"></script>
+  <script src="./js/ordering-modals.js"></script>
   <script src="./js/app.js"></script>
 </body>
 </html>

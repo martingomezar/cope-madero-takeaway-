@@ -33,7 +33,7 @@ window.COPE_PRODUCTS = [
     description: 'Cheese Burger Simple (110g de carne vacuna seleccionada) con cheddar americano fundido y mayo de la casa en pan de papa tostado con manteca + Porción de Papas Fritas Cope doradas y crujientes. 📍 Exclusivo para consumo en el local o retiro por Take Away (Lunes a Viernes de 12:00 a 18:00 hs).',
     badge: '⚡ Promo Lu a Vi · 12 a 18 hs · Local o Take Away · $10.900',
     scheduleBadge: 'Lu a Vi · 12 a 18 hs · Local / Take Away',
-    image: 'img/promo-cheeseburger-papas.jpeg',
+    image: 'img/promo-cheeseburger-papas.webp',
     price: 10900,
     isPromo: true,
     promoSchedule: {
@@ -58,7 +58,7 @@ window.COPE_PRODUCTS = [
     description: '2 Cervezas Quilmes heladas (tirada/lata) bien refrescantes + Porción de Papas Fritas Cope doradas al estilo americano con sal marina para compartir. 📍 Exclusivo para consumo en el local o retiro por Take Away (Lunes a Viernes de 18:00 a 20:00 hs).',
     badge: '🍻 After Office · Lu a Vi 18 a 20 hs · Local o Take Away · $10.000',
     scheduleBadge: 'Lu a Vi · 18 a 20 hs · Local / Take Away',
-    image: 'img/promo-cervezas-papas.jpeg',
+    image: 'img/promo-cervezas-papas.webp',
     price: 10000,
     isPromo: true,
     promoSchedule: {
@@ -159,7 +159,7 @@ window.COPE_PRODUCTS = [
     category: 'dobles',
     description: 'Doble carne vacuna seleccionada (220g), doble cheddar americano, abundante bacon crocante ahumado y cebolla crispy.',
     badge: '2 Medallones · Más Pedida 🔥',
-    image: 'img/cheesebacon-doble.jpeg',
+    image: 'img/cheesebacon-doble.webp',
     price: 13900,
     canAddExtraMeat: true,
     extraMeatPrice: 4000,
@@ -354,7 +354,7 @@ window.COPE_PRODUCTS = [
     category: 'bebidas',
     description: 'Gaseosa cola sin azúcar, máximo sabor, lata de 354ml bien fría.',
     badge: 'Sin Azúcar',
-    image: 'img/pepsi-black.png',
+    image: 'img/pepsi-black.webp',
     price: 3000
   },
   {
@@ -387,7 +387,7 @@ window.COPE_PRODUCTS = [
     category: 'bebidas',
     description: 'Cerveza Quilmes tirada bien helada.',
     badge: '🍻 Tirada',
-    image: 'img/quilmes-tirada.png',
+    image: 'img/quilmes-tirada.webp',
     price: 5000
   },
   {
@@ -396,7 +396,7 @@ window.COPE_PRODUCTS = [
     category: 'bebidas',
     description: 'Cerveza Corona Cero 0.0% sin alcohol en porrón de 330cc, bien helada.',
     badge: '0.0% Sin Alcohol 🍺',
-    image: 'img/corona-cero-330.jpg',
+    image: 'img/corona-cero-330.webp',
     price: 5000
   },
   {
@@ -405,7 +405,7 @@ window.COPE_PRODUCTS = [
     category: 'bebidas',
     description: 'Cerveza Michelob Ultra liviana y refrescante en lata de 473cc, bien helada.',
     badge: 'Lata 473cc 🍺',
-    image: 'img/michelob-lata-473.jpg',
+    image: 'img/michelob-lata-473.webp',
     price: 5000
   }
 ];
